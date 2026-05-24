@@ -1,0 +1,34 @@
+# ---------- Node ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp/
+.pnp.js
+
+# ---------- Vite / build output ----------
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# ---------- Vue / TS ----------
+*.tsbuildinfo
+
+# ---------- Env ----------
+.env
+.env.*
+!.env.example
+
+# ---------- IDE / OS ----------
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# ---------- Bundled large PDFs (served from public/) ----------
+public/apple-10K.pdf
+public/jpm-10K.pdf

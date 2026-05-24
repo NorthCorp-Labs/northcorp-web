@@ -1,0 +1,235 @@
+{
+  "brand": {
+    "name": "NorthCorp",
+    "suffix": " Labs",
+    "logo": "/assets/northcorp-mark.png",
+    "shortName": "NORTHCORP"
+  },
+  "landing": {
+    "eyebrow": "AI infrastructure · Est. 2026 · Islamabad",
+    "headline": [
+      { "parts": [{ "text": "Building the" }] },
+      { "parts": [{ "text": "next layer", "style": "em" }, { "text": " of" }] },
+      { "parts": [{ "text": "artificial intelligence.", "style": "accent" }] }
+    ],
+    "heroSub": "The first layer of AI brought awareness. The next brings autonomy and precision. NorthCorp Labs builds the infrastructure, agents, and architectures that make the transition possible — minimalist, high-performance, production-grade.",
+    "heroMeta": [
+      { "label": "Index", "value": "NC—2026.04" },
+      { "label": "Active projects", "value": "", "fromCount": "projects" },
+      { "label": "Founded", "value": "2026" },
+      { "label": "Headquarters", "value": "Islamabad, PK" }
+    ],
+    "ctaPrimary": { "label": "Begin engagement", "href": "#contact" },
+    "ctaGhost":   { "label": "View case studies", "href": "#work" },
+    "tickerTerms": [
+      "Agentic systems", "Reasoning engines", "Inference infrastructure",
+      "Retrieval & memory", "Model orchestration", "Evaluation & safety",
+      "Agentic systems", "Reasoning engines", "Inference infrastructure",
+      "Retrieval & memory", "Model orchestration", "Evaluation & safety"
+    ],
+    "stats": [
+      { "value": "", "label": "Active projects" },
+      { "value": "2026", "sup": "est", "label": "Founded" },
+      { "value": "∞", "label": "Tokens orchestrated" },
+      { "value": "1", "sup": "HQ", "label": "Islamabad, Pakistan" }
+    ],
+    "workSectionTag": "03 / Selected Work",
+    "workSectionTitle": "{n} programs in flight, shipped, and shipping."
+  },
+  "projects": [
+    {
+      "id": "lexforge",
+      "num": "/01",
+      "title": "LexForge",
+      "desc": "Agentic system that analyses risk in 10-K, annual reports, and SEC filings. Customized RAG with token-optimised retrieval.",
+      "thumb": "/assets/work-lexforge.svg",
+      "meta": "Agents · Live",
+      "href": "/projects/lexforge"
+    },
+    {
+      "id": "meridian",
+      "num": "/02",
+      "title": "Meridian Inference Mesh",
+      "desc": "Self-hosted inference fabric with adaptive routing across open and frontier models. Sub-second p95 latency.",
+      "thumb": "/assets/work-meridian.svg",
+      "meta": "Infrastructure · Live"
+    },
+    {
+      "id": "sable",
+      "num": "/03",
+      "title": "Sable Retrieval Layer",
+      "desc": "Hybrid lexical + dense retrieval with persistent memory. Grounded answers over multi-tenant private corpora.",
+      "thumb": "/assets/work-sable.svg",
+      "meta": "Retrieval · Active"
+    },
+    {
+      "id": "helix",
+      "num": "/04",
+      "title": "Helix Eval Harness",
+      "desc": "Continuous evaluation and red-team suite for production LLM systems. Drift detection and regression alerts.",
+      "thumb": "/assets/work-helix.svg",
+      "meta": "Safety · Beta"
+    },
+    {
+      "id": "orbit",
+      "num": "/05",
+      "title": "Orbit Domain Models",
+      "desc": "Distilled, domain-specialised models for finance, healthcare and legal. Smaller, faster, more accurate.",
+      "thumb": "/assets/work-orbit.svg",
+      "meta": "Models · Shipping"
+    },
+    {
+      "id": "atlas",
+      "num": "/06",
+      "title": "Atlas Memory Fabric",
+      "desc": "Long-horizon memory layer for autonomous agents. Persistent, queryable, and provably consistent across runs.",
+      "thumb": "/assets/work-atlas.svg",
+      "meta": "Memory · Active"
+    },
+    {
+      "id": "ferrum",
+      "num": "/07",
+      "title": "Ferrum Agent Runtime",
+      "desc": "Production runtime for agentic workloads with isolation, tool sandboxing, and recovery primitives baked in.",
+      "thumb": "/assets/work-meridian.svg",
+      "meta": "Runtime · Beta"
+    },
+    {
+      "id": "warden",
+      "num": "/08",
+      "title": "Warden Guardrails",
+      "desc": "Programmable safety policies for agent action boundaries. Per-tenant audit trails and reversible actions.",
+      "thumb": "/assets/work-helix.svg",
+      "meta": "Safety · Beta"
+    },
+    {
+      "id": "halo",
+      "num": "/09",
+      "title": "Halo Embedding Studio",
+      "desc": "Bring-your-own-corpus embedding pipeline with offline benchmarks and regression alerts on retrieval quality.",
+      "thumb": "/assets/work-orbit.svg",
+      "meta": "Retrieval · Active"
+    },
+    {
+      "id": "kairos",
+      "num": "/10",
+      "title": "Kairos Workflow Planner",
+      "desc": "Long-horizon planner for multi-agent task graphs. Supports speculative execution, repair, and replay.",
+      "thumb": "/assets/work-orbit.svg",
+      "meta": "Planning · Research"
+    }
+  ],
+  "lexforge": {
+    "documentId": "3bce9eef-c66a-499a-8b4c-a73c62457009",
+    "header": {
+      "project": "NC—01 / LexForge",
+      "status": "Production",
+      "domain": "Financial · Legal",
+      "stack": "Agentic RAG · Custom evals",
+      "evalFramework": "RAGAS"
+    },
+    "hero": {
+      "docTitle": "Apple Inc. — Form 10-K, FY2023",
+      "docMeta": "analysed in 4.2s",
+      "pages": 312,
+      "chunks": 2418,
+      "citations": 47
+    },
+    "metrics": [
+      { "value": "0.94", "sup": "RAGAS", "label": "Faithfulness", "delta": "+0.03" },
+      { "value": "0.93", "sup": "RAGAS", "label": "Answer relevancy", "delta": "+0.01" },
+      { "value": "0.87", "sup": "RAGAS", "label": "Context precision", "delta": "+0.02" },
+      { "value": "9.9", "sup": "calls", "label": "Avg LLM calls / question" }
+    ],
+    "risk": {
+      "summary": {
+        "composite": "6.4",
+        "outOf": "/10",
+        "scale": "Moderate-elevated",
+        "delta": "+0.6",
+        "body": "",
+        "bar": { "lo": 3, "me": 5, "hi": 2 }
+      },
+      "items": [
+        {
+          "num": "R—01",
+          "title": "Supply-chain concentration",
+          "level": "hi",
+          "meterFilled": 4,
+          "description": "Material concentration of assembly and component sourcing in Greater China. Disclosed mitigations (India, Vietnam diversification) are multi-year and may not address near-term shocks.",
+          "citations": [
+            { "src": "10-K · p.14", "text": "a significant portion of the Company's manufacturing and component supply is concentrated in a small number of geographic regions, particularly in Greater China." },
+            { "src": "MD&A · p.27", "text": "capital expenditures during fiscal 2024 included continued investment in manufacturing diversification programs." }
+          ]
+        },
+        {
+          "num": "R—02",
+          "title": "Regulatory & antitrust exposure",
+          "level": "hi",
+          "meterFilled": 4,
+          "description": "Active proceedings in U.S., EU, and South Korea concerning App Store, payments, and platform practices. Adverse outcomes may require structural remedies.",
+          "citations": [
+            { "src": "10-K · p.15", "text": "the Company faces ongoing antitrust scrutiny in multiple jurisdictions…" }
+          ]
+        },
+        {
+          "num": "R—03",
+          "title": "FX translation & macro sensitivity",
+          "level": "me",
+          "meterFilled": 3,
+          "description": "USD strength materially impacts reported international revenues; partially mitigated through derivatives but residual exposure persists across major currency pairs.",
+          "citations": [
+            { "src": "10-K · p.15", "text": "strengthening of the U.S. dollar… may continue to have a material adverse effect on reported revenues." }
+          ]
+        },
+        {
+          "num": "R—04",
+          "title": "Cybersecurity & data integrity",
+          "level": "me",
+          "meterFilled": 3,
+          "description": "Sophisticated, persistent threat profile. Past incidents disclosed; programmatic controls are mature but threat surface continues to expand with platform reach.",
+          "citations": [
+            { "src": "10-K · p.16", "text": "a successful breach affecting customer data, supply chain systems, or proprietary information could result in regulatory penalties…" }
+          ]
+        },
+        {
+          "num": "R—05",
+          "title": "Product concentration · iPhone",
+          "level": "me",
+          "meterFilled": 3,
+          "description": "iPhone remains the largest revenue line; sustained dependence creates sensitivity to refresh-cycle dynamics and regional demand softness.",
+          "citations": [
+            { "src": "Segments · p.31", "text": "iPhone net sales of $200.6B represented the Company's largest product category." }
+          ]
+        },
+        {
+          "num": "R—06",
+          "title": "Liquidity & capital structure",
+          "level": "lo",
+          "meterFilled": 2,
+          "description": "Robust cash position and access to capital markets; investment-grade ratings maintained. Capital return programs remain ongoing without strain on liquidity ratios.",
+          "citations": [
+            { "src": "Balance · p.42", "text": "cash, cash equivalents and marketable securities of $156.4B as of fiscal year-end." }
+          ]
+        },
+        {
+          "num": "R—07",
+          "title": "Intellectual property posture",
+          "level": "lo",
+          "meterFilled": 2,
+          "description": "Broad, defensible patent and trademark portfolio. Routine IP litigation continues; outcomes remain uncertain but not individually material.",
+          "citations": [
+            { "src": "10-K · p.16", "text": "the Company's success depends on its ability to protect its intellectual property…" }
+          ]
+        }
+      ]
+    },
+    "suggested": [
+      { "label": "Summarize the company and its business segments", "q": "Summarize what the company does and its main business segments." },
+      { "label": "What were the key financial highlights this year?", "q": "What were the key financial highlights for the fiscal year?" },
+      { "label": "How did revenue change year over year?", "q": "How did revenue change year over year, and what drove the change?" },
+      { "label": "What is the company's strategy and outlook?", "q": "What is the company's stated strategy and outlook going forward?" },
+      { "label": "What significant transactions occurred this year?", "q": "What significant acquisitions, divestitures, or investments are disclosed?" }
+    ]
+  }
+}

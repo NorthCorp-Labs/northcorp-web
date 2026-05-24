@@ -85,4 +85,3 @@ uvicorn app.api.main:app --reload --host 0.0.0.0 --port 8000
 | Chat (token-by-token streaming + `thinking…` blinker) | `POST /document/query/stream` |
 | Risk Analysis pane (questions + paths + retrieved citations) | `POST /analysis/business_model/q_gen` |
 | Everything else (header, metrics, PDF mock, summary numbers) | static, from `data.json` |
-# lexforge-frontend
