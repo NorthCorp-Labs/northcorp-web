@@ -46,7 +46,7 @@ onMounted(() => {
             The first layer of AI brought awareness. The next brings
             <span style="color: var(--ink)">autonomy and precision.</span>
             NorthCorp Labs builds the infrastructure, agents, and architectures that make
-            the transition possible — minimalist, high-performance, production-grade.
+            the transition possible: minimalist, high-performance, production-grade.
           </p>
           <div class="hero-cta reveal">
             <a class="btn btn-primary" href="#contact">Begin engagement <span class="arr">→</span></a>
@@ -54,7 +54,7 @@ onMounted(() => {
           </div>
         </div>
         <div class="hero-meta reveal">
-          <div class="row"><span>Index</span><b>NC—2026.04</b></div>
+          <div class="row"><span>Index</span><b>NC-2026.04</b></div>
           <div class="row"><span>Active projects</span><b>{{ projects.length }}</b></div>
           <div class="row"><span>Founded</span><b>2026</b></div>
           <div class="row"><span>Headquarters</span><b>Islamabad, PK</b></div>
@@ -72,12 +72,12 @@ onMounted(() => {
     <section id="capabilities">
       <div class="section-head">
         <div class="section-tag">01 / Capabilities</div>
-        <h2 class="section-title">A full-stack AI practice <em>— from research to production deployment.</em></h2>
+        <h2 class="section-title">A full-stack AI practice <em>- from research to production deployment.</em></h2>
       </div>
 
       <div class="caps">
         <div v-for="(c, i) in capabilities" :key="c.title" class="cap">
-          <div class="cap-num">C—{{ String(i + 1).padStart(2, '0') }}</div>
+          <div class="cap-num">C-{{ String(i + 1).padStart(2, '0') }}</div>
           <div class="cap-icon" v-html="c.icon" />
           <h3>{{ c.title }}</h3>
           <p>{{ c.body }}</p>
@@ -102,11 +102,11 @@ onMounted(() => {
         </div>
         <div>
           <p class="lead">
-            We don't sell hype. We build <span class="accent">the systems beneath the systems</span> —
+            We don't sell hype. We build <span class="accent">the systems beneath the systems</span>:
             the unseen layer that turns model output into reliable, autonomous work.
           </p>
           <p class="body">
-            The first layer of AI brought us awareness — chat interfaces, copilots, generative tools.
+            The first layer of AI brought us awareness: chat interfaces, copilots, generative tools.
             The next layer is harder, quieter, and more consequential: autonomy and precision. Agents
             that plan. Pipelines that reason. Architectures that integrate seamlessly into complex
             environments and handle the heavy lifting of data, reasoning, and execution. NorthCorp Labs
@@ -161,24 +161,24 @@ onMounted(() => {
 
       <div class="about-grid">
         <div class="about-col">
-          <div class="about-tag">— Mandate</div>
+          <div class="about-tag">Mandate</div>
           <p class="about-body">
             NorthCorp Labs is a next-generation AI firm dedicated to building the infrastructure and
             practical tools that define the next layer of artificial intelligence. We bridge theoretical
-            potential and industrial reality — developing high-impact products and specialised services
+            potential and industrial reality - developing high-impact products and specialised services
             that integrate seamlessly into complex environments.
           </p>
         </div>
         <div class="about-col">
-          <div class="about-tag">— Method</div>
+          <div class="about-tag">Method</div>
           <p class="about-body">
             Our approach moves beyond basic automation. We focus on systems and advanced architectures
-            that handle the heavy lifting of data, reasoning, and execution — minimalist, performant,
+            that handle the heavy lifting of data, reasoning, and execution: minimalist, performant,
             and observable. Functionality over hype. Always.
           </p>
         </div>
         <div class="about-col">
-          <div class="about-tag">— Posture</div>
+          <div class="about-tag">Posture</div>
           <p class="about-body">
             Headquartered in Islamabad, Pakistan. Founded 2026. Independent. Selectively engaged with
             operators, founders, and research teams who are serious about shipping autonomous systems
@@ -191,15 +191,15 @@ onMounted(() => {
       <div class="founder">
         <div class="founder-photo">
           <img src="/assets/ahsen-nazir.png" alt="Ahsen Nazir, Founder" />
-          <span class="founder-corner c1">— Founder</span>
+          <span class="founder-corner c1">Founder</span>
           <span class="founder-corner c2">001</span>
         </div>
         <div class="founder-body">
-          <div class="founder-tag">— Leadership</div>
+          <div class="founder-tag">Leadership</div>
           <h3 class="founder-name">Ahsen Nazir</h3>
           <div class="founder-role">Founder · AI Engineer</div>
           <p class="founder-quote">
-            "The interesting work isn't in the model anymore. It's in the layer above — where reasoning
+            "The interesting work isn't in the model anymore. It's in the layer above - where reasoning
             becomes execution, and execution becomes <span class="accent">trust.</span>"
           </p>
           <div class="founder-meta">
@@ -266,7 +266,7 @@ onMounted(() => {
 
       <div class="foot-base">
         <div>© 2026 NorthCorp Labs · Islamabad, Pakistan</div>
-        <div>NC—2026.04 · ncorplabs.com</div>
+        <div>NC-2026.04 · ncorplabs.com</div>
       </div>
     </footer>
   </div>

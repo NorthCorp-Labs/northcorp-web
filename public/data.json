@@ -12,9 +12,9 @@
       { "parts": [{ "text": "next layer", "style": "em" }, { "text": " of" }] },
       { "parts": [{ "text": "artificial intelligence.", "style": "accent" }] }
     ],
-    "heroSub": "The first layer of AI brought awareness. The next brings autonomy and precision. NorthCorp Labs builds the infrastructure, agents, and architectures that make the transition possible — minimalist, high-performance, production-grade.",
+    "heroSub": "The first layer of AI brought awareness. The next brings autonomy and precision. NorthCorp Labs builds the infrastructure, agents, and architectures that make the transition possible - minimalist, high-performance, production-grade.",
     "heroMeta": [
-      { "label": "Index", "value": "NC—2026.04" },
+      { "label": "Index", "value": "NC-2026.04" },
       { "label": "Active projects", "value": "", "fromCount": "projects" },
       { "label": "Founded", "value": "2026" },
       { "label": "Headquarters", "value": "Islamabad, PK" }
@@ -122,18 +122,18 @@
   "lexforge": {
     "documentId": "3bce9eef-c66a-499a-8b4c-a73c62457009",
     "header": {
-      "project": "NC—01 / LexForge",
+      "project": "NC-01 / LexForge",
       "status": "Production",
       "domain": "Financial · Legal",
       "stack": "Agentic RAG · Custom evals",
       "evalFramework": "RAGAS"
     },
     "hero": {
-      "docTitle": "Apple Inc. — Form 10-K, FY2023",
+      "docTitle": "Apple Inc. - Form 10-K, FY2023",
       "docMeta": "analysed in 4.2s",
-      "pages": 312,
-      "chunks": 2418,
-      "citations": 47
+      "pages": 63,
+      "chunks": 145,
+      "citations": 81
     },
     "metrics": [
       { "value": "0.94", "sup": "RAGAS", "label": "Faithfulness", "delta": "+0.03" },
@@ -152,7 +152,7 @@
       },
       "items": [
         {
-          "num": "R—01",
+          "num": "R-01",
           "title": "Supply-chain concentration",
           "level": "hi",
           "meterFilled": 4,
@@ -163,7 +163,7 @@
           ]
         },
         {
-          "num": "R—02",
+          "num": "R-02",
           "title": "Regulatory & antitrust exposure",
           "level": "hi",
           "meterFilled": 4,
@@ -173,7 +173,7 @@
           ]
         },
         {
-          "num": "R—03",
+          "num": "R-03",
           "title": "FX translation & macro sensitivity",
           "level": "me",
           "meterFilled": 3,
@@ -183,7 +183,7 @@
           ]
         },
         {
-          "num": "R—04",
+          "num": "R-04",
           "title": "Cybersecurity & data integrity",
           "level": "me",
           "meterFilled": 3,
@@ -193,7 +193,7 @@
           ]
         },
         {
-          "num": "R—05",
+          "num": "R-05",
           "title": "Product concentration · iPhone",
           "level": "me",
           "meterFilled": 3,
@@ -203,7 +203,7 @@
           ]
         },
         {
-          "num": "R—06",
+          "num": "R-06",
           "title": "Liquidity & capital structure",
           "level": "lo",
           "meterFilled": 2,
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "num": "R—07",
+          "num": "R-07",
           "title": "Intellectual property posture",
           "level": "lo",
           "meterFilled": 2,

@@ -83,7 +83,7 @@ async function loadExpert(key: ExpertId) {
         text: cleanRefText(r.text || ''),
       }))
       return {
-        num: `P—${String(i + 1).padStart(2, '0')}`,
+        num: `P-${String(i + 1).padStart(2, '0')}`,
         title: (q.title && q.title.trim()) || q.question,
         question: q.question,
         summary: q.summary,
@@ -102,7 +102,11 @@ async function loadExpert(key: ExpertId) {
       },
     }
   } catch (e) {
-    errors.value = { ...errors.value, [key]: (e as Error).message }
+    console.warn(`risk analysis (${key}) failed`, e)
+    errors.value = {
+      ...errors.value,
+      [key]: "Sorry, couldn't reach the analysis service. Please try again in a moment.",
+    }
   } finally {
     loadingMap.value = { ...loadingMap.value, [key]: false }
   }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import AppNav from '../components/AppNav.vue'
 import PdfPane from '../components/lexforge/PdfPane.vue'
 import ChatPane from '../components/lexforge/ChatPane.vue'
@@ -30,6 +30,15 @@ function onChatRefs(refs: RefItem[]) {
   pdfRef.value?.highlightRefs(refs)
 }
 
+const previousTitle = ref<string>('')
+onMounted(() => {
+  previousTitle.value = document.title
+  document.title = 'LexForge - NorthCorp Labs'
+})
+onUnmounted(() => {
+  if (previousTitle.value) document.title = previousTitle.value
+})
+
 onMounted(async () => {
   // Mint a fresh session for this mount; flush whatever the previous
   // session left on the server so the user starts "just like new".
@@ -41,7 +50,8 @@ onMounted(async () => {
     const j: DataFile = await res.json()
     data.value = j.lexforge
   } catch (e) {
-    loadError.value = (e as Error).message
+    console.warn('data.json failed to load', e)
+    loadError.value = "Sorry, we couldn't load this page. Please refresh in a moment."
   }
 
   // Best-effort clear; pass both keys since memory may be keyed by either.
@@ -157,7 +167,7 @@ onMounted(async () => {
     <!-- HOW IT WORKS -->
     <section class="how">
       <div class="how-head">
-        <div class="how-tag">— How it works</div>
+        <div class="how-tag">How it works</div>
         <h2 class="how-title">Five stages from document <em>to defensible answer.</em></h2>
       </div>
       <div class="pipeline">
@@ -176,12 +186,12 @@ onMounted(async () => {
       </div>
       <div class="foot-base">
         <div>© 2026 NorthCorp Labs · LexForge</div>
-        <div>NC—01 · ncorplabs.com</div>
+        <div>NC-01 · ncorplabs.com</div>
       </div>
     </footer>
 
     <div v-if="loadError" class="err-banner">
-      data.json failed to load: {{ loadError }}
+      {{ loadError }}
     </div>
   </div>
 </template>

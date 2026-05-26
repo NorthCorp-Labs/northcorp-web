@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ (e: 'ready'): void }>()
 
 const containerRef = ref<HTMLDivElement | null>(null)
-const pageInd = ref('— / —')
+const pageInd = ref('- / -')
 const totalPages = ref(0)
 
 // Per-page wrappers we created during render — used to drive scroll + search.
@@ -95,7 +95,7 @@ function updatePageIndicator() {
   for (const p of pageRoots) {
     if (p.offsetTop <= top) cur = Number(p.dataset.page || cur)
   }
-  pageInd.value = `${cur} / ${totalPages.value || '—'}`
+  pageInd.value = `${cur} / ${totalPages.value || '-'}`
 }
 
 // ───────── highlight / scroll API exposed to parent ─────────

@@ -86,7 +86,8 @@ async function ask(q: string) {
   } catch (e) {
     reply.thinking = false
     reply.status = undefined
-    reply.text = `Error: ${(e as Error).message}`
+    console.warn('chat query failed', e)
+    reply.text = "Sorry, I couldn't reach the service right now. Please try again in a moment."
   } finally {
     reply.streaming = false
     reply.status = undefined
