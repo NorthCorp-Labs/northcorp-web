@@ -56,6 +56,6 @@ jobs:
         uses: aws-actions/amazon-ecs-deploy-task-definition@v2
         with:
           task-definition: ${{ steps.render-task.outputs.task-definition }}
-          service: lexforge-frontend-definition-service
+          service: definition-lexforge-frontend-service-ai34k3kk
           cluster: northcorp-labs
           wait-for-service-stability: true
