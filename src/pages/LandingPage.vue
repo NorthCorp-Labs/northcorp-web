@@ -190,7 +190,7 @@ onMounted(() => {
       <!-- FOUNDER -->
       <div class="founder">
         <div class="founder-photo">
-          <img src="/assets/ahsen-nazir.png" alt="Ahsen Nazir, Founder" />
+          <img src="/assets/founder.png" alt="Ahsen Nazir, Founder" />
           <span class="founder-corner c1">Founder</span>
           <span class="founder-corner c2">001</span>
         </div>

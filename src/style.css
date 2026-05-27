@@ -70,8 +70,15 @@
 /* ───────── base ───────── */
 * { box-sizing: border-box; }
 
-/* PDF.js appends an internal canvas to body for font metrics; keep it hidden. */
-canvas.hiddenCanvasElement { display: none !important; }
+/* PDF.js appends an internal canvas to body for font metrics. It needs to
+   remain rendered (display:none / zero-size break measurements), so just
+   pull it offscreen. */
+canvas.hiddenCanvasElement {
+  position: fixed !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  pointer-events: none !important;
+}
 html { transition: background-color 0.35s ease, color 0.35s ease; }
 
 /* When toggling theme we briefly tag the root so transitions don't run
