@@ -2,7 +2,31 @@
  * Backend client for the LexForge API.
  */
 
+import { authHeaders, invalidateKey } from './useAccessKey'
+
+// const BASE = 'http://localhost:8000'
 const BASE = 'https://api.ncorplabs.com'
+
+export async function generateAccessKey(payload: { email: string; company: string }): Promise<void> {
+  const res = await fetch(`${BASE}/auth/request-token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  if (!res.ok) throw new Error(`request-token failed: ${res.status}`)
+}
+
+export type VerifyResult = 'ok' | 'invalid' | 'expired' | 'error'
+
+export async function verifyToken(token: string): Promise<VerifyResult> {
+  const res = await fetch(`${BASE}/auth/verify-token`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (res.ok) return 'ok'
+  if (res.status === 401) return 'invalid'
+  if (res.status === 410) return 'expired'
+  return 'error'
+}
 
 export interface QuestionResult {
   chunk_id: string
@@ -96,10 +120,18 @@ export async function* streamQuery(
   const body = JSON.stringify({ document_id: documentId, query, session_id: sessionId ?? null })
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/x-ndjson' },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/x-ndjson', ...authHeaders() },
     body,
     signal,
   })
+  if (res.status === 410) {
+    invalidateKey('expired')
+    throw new Error('expired')
+  }
+  if (res.status === 401 || res.status === 403) {
+    invalidateKey('invalid')
+    throw new Error('unauthorized')
+  }
   if (!res.ok || !res.body) {
     const detail = await res.text().catch(() => '')
     throw new Error(`stream failed: ${res.status} ${detail}`)

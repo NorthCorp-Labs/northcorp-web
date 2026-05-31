@@ -2,6 +2,7 @@
 import { nextTick, reactive, ref } from 'vue'
 import type { SuggestedQuestion } from '../../types/data'
 import { streamQuery, type RefItem } from '../../composables/useApi'
+import { requireKey } from '../../composables/useAccessKey'
 
 const props = defineProps<{
   documentId: string
@@ -41,6 +42,13 @@ const messages = ref<Message[]>([
 const draft = ref('')
 const inFlight = ref(false)
 const feedEl = ref<HTMLDivElement | null>(null)
+const suggestOpen = ref(false)
+
+function onComposerFocus(e: FocusEvent) {
+  if (!requireKey()) {
+    ;(e.target as HTMLInputElement).blur()
+  }
+}
 
 async function scrollToBottom() {
   await nextTick()
@@ -50,6 +58,7 @@ async function scrollToBottom() {
 
 async function ask(q: string) {
   if (!q.trim() || inFlight.value) return
+  if (!requireKey()) return
   inFlight.value = true
 
   // Tell the PDF pane to drop any highlights from a previous answer.
@@ -87,7 +96,13 @@ async function ask(q: string) {
     reply.thinking = false
     reply.status = undefined
     console.warn('chat query failed', e)
-    reply.text = "Sorry, I couldn't reach the service right now. Please try again in a moment."
+    const msg = (e as Error)?.message
+    reply.text =
+      msg === 'expired'
+        ? 'Your access key has expired. Please request a new one.'
+        : msg === 'unauthorized'
+        ? 'Your access key is invalid. Please request a new one.'
+        : "Sorry, I couldn't reach the service right now. Please try again in a moment."
   } finally {
     reply.streaming = false
     reply.status = undefined
@@ -134,8 +149,16 @@ function onSubmit() {
         </div>
       </div>
 
-      <div class="suggest-wrap">
-        <div class="suggest-label">Suggested questions</div>
+      <div class="suggest-wrap" :class="{ open: suggestOpen }">
+        <button
+          class="suggest-label"
+          type="button"
+          :aria-expanded="suggestOpen"
+          @click="suggestOpen = !suggestOpen"
+        >
+          <span>Suggested questions</span>
+          <span class="chev" aria-hidden="true">{{ suggestOpen ? '−' : '+' }}</span>
+        </button>
         <div class="suggest">
           <button v-for="(s, i) in suggested" :key="i" @click="ask(s.q)" :disabled="inFlight">
             {{ s.label }} <span class="ar">→</span>
@@ -144,7 +167,13 @@ function onSubmit() {
       </div>
 
       <form class="composer" @submit.prevent="onSubmit">
-        <input v-model="draft" type="text" placeholder="Ask LexForge…" :disabled="inFlight" />
+        <input
+          v-model="draft"
+          type="text"
+          placeholder="Ask LexForge…"
+          :disabled="inFlight"
+          @focus="onComposerFocus"
+        />
         <button type="submit" class="send" aria-label="Send" :disabled="inFlight">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M5 12h14M13 5l7 7-7 7" />
@@ -260,9 +289,13 @@ function onSubmit() {
   padding: 14px 18px 12px; border-top: 1px solid var(--panel-line); background: var(--panel-2);
 }
 .suggest-label {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; background: transparent; border: none; padding: 0;
   font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px;
+  cursor: default; text-align: left;
 }
+.suggest-label .chev { display: none; font-size: 14px; color: var(--ink-2); line-height: 1; }
 .suggest { display: flex; flex-direction: column; gap: 6px; }
 .suggest button {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -293,4 +326,15 @@ function onSubmit() {
   border: none; cursor: pointer; display: grid; place-items: center;
 }
 .composer .send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Collapse the suggested questions list on mobile to save vertical room. */
+@media (max-width: 720px) {
+  .suggest-label { cursor: pointer; margin-bottom: 0; padding: 4px 0; }
+  .suggest-label .chev { display: inline; }
+  .suggest-wrap .suggest {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.25s ease, margin-top 0.25s ease;
+  }
+  .suggest-wrap.open .suggest { max-height: 360px; overflow: auto; margin-top: 10px; }
+}
 </style>

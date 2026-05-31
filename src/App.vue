@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
+import AccessKeyModal from './components/AccessKeyModal.vue'
 
 const router = useRouter()
 const loading = ref(false)
@@ -44,6 +45,7 @@ onUnmounted(() => {
     <div class="bar" />
   </div>
   <RouterView />
+  <AccessKeyModal />
 </template>
 
 <style scoped>
