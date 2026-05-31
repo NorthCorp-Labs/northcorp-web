@@ -13,7 +13,21 @@ export async function generateAccessKey(payload: { email: string; company: strin
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   })
-  if (!res.ok) throw new Error(`request-token failed: ${res.status}`)
+  if (res.ok) return
+  if (res.status === 405) {
+    const msg = await readServerMessage(res)
+    throw new Error(msg || 'Request not allowed.')
+  }
+  throw new Error(`request-token failed: ${res.status}`)
+}
+
+async function readServerMessage(res: Response): Promise<string> {
+  try {
+    const data = await res.clone().json()
+    return data?.message || data?.detail || data?.error || ''
+  } catch {
+    return (await res.text().catch(() => '')) || ''
+  }
 }
 
 export type VerifyResult = 'ok' | 'invalid' | 'expired' | 'error'
