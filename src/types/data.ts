@@ -1,14 +1,3 @@
-export interface Project {
-  id: string
-  num: string
-  title: string
-  desc: string
-  thumb: string
-  meta: string
-  /** Internal route. If absent, the row renders without a link. */
-  href?: string
-}
-
 export interface RagasMetric {
   /** Display value (string so we can keep formats like "0.94" or "−42") */
   value: string
@@ -76,51 +65,6 @@ export interface LexForgeData {
   suggested: SuggestedQuestion[]
 }
 
-export interface BrandConfig {
-  name: string         // first word, bold (e.g. "NorthCorp")
-  suffix: string       // second word, lighter (e.g. " Labs")
-  logo: string         // path to mark image (e.g. "/assets/northcorp-mark.png")
-  shortName: string    // for things like the foot-mark watermark ("NORTHCORP")
-}
-
-/** A piece of the headline. `style` controls how it renders. */
-export interface HeadlinePart {
-  text: string
-  style?: 'em' | 'accent'
-}
-export interface HeadlineLine {
-  parts: HeadlinePart[]
-}
-
-export interface MetaRow {
-  label: string
-  value: string
-  /** If set, value is replaced at runtime with this many <items>. */
-  fromCount?: 'projects'
-}
-
-export interface StatBlock {
-  value: string
-  sup?: string
-  label: string
-}
-
-export interface LandingData {
-  eyebrow: string
-  headline: HeadlineLine[]
-  heroSub: string
-  heroMeta: MetaRow[]
-  ctaPrimary: { label: string; href: string }
-  ctaGhost: { label: string; href: string }
-  tickerTerms: string[]
-  stats: StatBlock[]
-  workSectionTag: string
-  workSectionTitle: string  // can include {n} which is replaced by projects.length
-}
-
 export interface DataFile {
-  brand: BrandConfig
-  landing: LandingData
-  projects: Project[]
   lexforge: LexForgeData
 }

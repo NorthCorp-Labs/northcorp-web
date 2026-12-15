@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import AppNav from '../components/AppNav.vue'
 import PdfPane from '../components/lexforge/PdfPane.vue'
 import ChatPane from '../components/lexforge/ChatPane.vue'
@@ -29,15 +30,6 @@ function onChatQueryStart() {
 function onChatRefs(refs: RefItem[]) {
   pdfRef.value?.highlightRefs(refs)
 }
-
-const previousTitle = ref<string>('')
-onMounted(() => {
-  previousTitle.value = document.title
-  document.title = 'LexForge - NorthCorp Labs'
-})
-onUnmounted(() => {
-  if (previousTitle.value) document.title = previousTitle.value
-})
 
 onMounted(async () => {
   // Mint a fresh session for this mount; flush whatever the previous
@@ -74,15 +66,17 @@ onMounted(async () => {
 
 <template>
   <div class="wrap wide">
-    <AppNav variant="subpage" current="work" cta-label="Request demo" />
+    <AppNav current="products" />
 
     <header class="ph">
       <div class="crumbs">
-        <a href="/">NorthCorp Labs</a>
+        <RouterLink to="/">NorthCorp Labs</RouterLink>
         <span class="sep">/</span>
-        <a href="/#work">Work</a>
+        <RouterLink to="/products">Products</RouterLink>
         <span class="sep">/</span>
-        <span>LexForge</span>
+        <RouterLink to="/products/lexforge">LexForge</RouterLink>
+        <span class="sep">/</span>
+        <span>Workspace</span>
       </div>
       <div class="ph-grid">
         <div>
@@ -181,8 +175,8 @@ onMounted(async () => {
 
     <footer>
       <div class="foot-row">
-        <a class="back-link" href="/#work"><span class="a">←</span> Back to selected work</a>
-        <a class="back-link" href="/#contact">Request a private demo <span class="a">→</span></a>
+        <RouterLink class="back-link" to="/products/lexforge"><span class="a">←</span> Back to the LexForge case study</RouterLink>
+        <RouterLink class="back-link" to="/contact?topic=LexForge">Talk to us about LexForge <span class="a">→</span></RouterLink>
       </div>
       <div class="foot-base">
         <div>© 2026 NorthCorp Labs · LexForge</div>
@@ -198,7 +192,7 @@ onMounted(async () => {
 
 <style scoped>
 /* page header */
-.ph { padding: 80px 0 56px; border-bottom: 1px solid var(--line); }
+.ph { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
 .ph .crumbs {
   font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
@@ -210,7 +204,7 @@ onMounted(async () => {
 .ph-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: end; }
 .ph h1 {
   font-family: 'Geist', sans-serif; font-weight: 300;
-  font-size: clamp(64px, 9vw, 128px); line-height: 0.94; letter-spacing: -0.045em;
+  font-size: clamp(40px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.035em;
   margin: 0 0 24px;
 }
 .ph h1 em { font-style: normal; color: var(--ink-2); font-weight: 300; }
@@ -244,7 +238,7 @@ onMounted(async () => {
 .bench .b:last-child { border: none; }
 .bench .v {
   font-family: 'Geist', sans-serif; font-weight: 300;
-  font-size: clamp(36px, 4vw, 56px); line-height: 1; letter-spacing: -0.03em;
+  font-size: clamp(26px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.025em;
 }
 .bench .v sup {
   font-size: 0.45em; color: var(--accent); font-weight: 400; letter-spacing: 0;
@@ -278,7 +272,7 @@ onMounted(async () => {
 }
 .demo-head h2 {
   font-family: 'Geist', sans-serif; font-weight: 400;
-  font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.035em;
+  font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; letter-spacing: -0.025em;
   margin: 8px 0 0; max-width: 680px;
 }
 .demo-head h2 em { color: var(--ink-3); font-style: normal; font-weight: 300; }
@@ -309,7 +303,7 @@ onMounted(async () => {
 }
 .how-title {
   font-family: 'Geist', sans-serif; font-weight: 400;
-  font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.035em;
+  font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -0.025em;
   margin: 0; max-width: 900px;
 }
 .how-title em { color: var(--ink-3); font-style: normal; font-weight: 300; }
