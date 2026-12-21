@@ -2,12 +2,9 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import NcLogo from './NcLogo.vue'
+import { nav } from '../content/copy'
 
-const links = [
-  { to: '/products', label: 'Products' },
-  { to: '/achievements', label: 'Results' },
-  { to: '/company', label: 'Company' },
-]
+const links = nav.links
 const route = useRoute()
 const scrolled = ref(false)
 const open = ref(false)
@@ -21,18 +18,18 @@ const isActive = (to: string) => route.path === to || route.path.startsWith(to +
 <template>
   <header class="nav" :class="{ solid: scrolled || open }">
     <div class="wrap wide bar">
-      <RouterLink to="/" class="home" aria-label="NorthCorp Labs home"><NcLogo /></RouterLink>
+      <RouterLink to="/" class="home" :aria-label="nav.homeLabel"><NcLogo /></RouterLink>
       <nav class="links" aria-label="Primary">
         <RouterLink v-for="l in links" :key="l.to" :to="l.to" :class="{ on: isActive(l.to) }">{{ l.label }}</RouterLink>
       </nav>
       <div class="right">
-        <RouterLink to="/contact" class="cta">Contact</RouterLink>
-        <button class="burger" :class="{ x: open }" :aria-expanded="open" aria-label="Menu" @click="open = !open"><i /><i /></button>
+        <RouterLink :to="nav.cta.to" class="cta">{{ nav.cta.label }}</RouterLink>
+        <button class="burger" :class="{ x: open }" :aria-expanded="open" :aria-label="nav.menuLabel" @click="open = !open"><i /><i /></button>
       </div>
     </div>
     <nav v-if="open" class="sheet wrap wide" aria-label="Mobile">
       <RouterLink v-for="l in links" :key="l.to" :to="l.to">{{ l.label }}</RouterLink>
-      <RouterLink to="/contact">Contact</RouterLink>
+      <RouterLink :to="nav.cta.to">{{ nav.cta.label }}</RouterLink>
     </nav>
   </header>
 </template>

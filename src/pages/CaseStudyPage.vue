@@ -9,6 +9,8 @@ import NotFoundPage from './NotFoundPage.vue'
 import { useReveal } from '../composables/useReveal'
 import { stageClass, stageMeaning } from '../composables/stage'
 import { products, findProduct } from '../content/products'
+import { crumbsRoot, caseStudy as copy } from '../content/copy'
+import { company } from '../content/site'
 
 const route = useRoute()
 const { rescan } = useReveal()
@@ -21,7 +23,7 @@ const shots = computed(() => product.value?.gallery.filter((g) => g.src !== prod
 
 watchEffect(() => {
   if (product.value) {
-    document.title = `${product.value.name} · NorthCorp Labs`
+    document.title = `${product.value.name} · ${company.name}`
     rescan()
   }
 })
@@ -32,8 +34,8 @@ watchEffect(() => {
   <main v-else :key="product.slug" class="page">
     <header class="wrap wide page-head">
       <div class="crumbs">
-        <RouterLink to="/">NorthCorp Labs</RouterLink><span>/</span>
-        <RouterLink to="/products">Products</RouterLink><span>/</span>
+        <RouterLink to="/">{{ crumbsRoot }}</RouterLink><span>/</span>
+        <RouterLink to="/products">{{ copy.crumb }}</RouterLink><span>/</span>
         <span>{{ product.name }}</span>
       </div>
       <div class="head">
@@ -45,16 +47,16 @@ watchEffect(() => {
           <h1 class="display">{{ product.name }}</h1>
           <p class="lede">{{ product.tagline }}</p>
           <div v-if="product.workspace" class="acts">
-            <RouterLink class="btn btn-primary" :to="product.workspace">Open workspace <span class="arr">→</span></RouterLink>
-            <RouterLink class="btn btn-ghost" :to="{ path: '/contact', query: { topic: product.name } }">Request access</RouterLink>
+            <RouterLink class="btn btn-primary" :to="product.workspace">{{ copy.workspace }} <span class="arr">→</span></RouterLink>
+            <RouterLink class="btn btn-ghost" :to="{ path: '/contact', query: { topic: product.name } }">{{ copy.requestAccess }}</RouterLink>
           </div>
         </div>
         <div class="kv">
-          <div class="row"><span>Domain</span><b>{{ product.domain }}</b></div>
-          <div class="row"><span>Platform</span><b>{{ product.platform }}</b></div>
-          <div class="row"><span>Stage</span><b>{{ product.status.stage }}</b></div>
-          <div v-if="product.status.customers" class="row"><span>Customers</span><b>{{ product.status.customers }} real customers</b></div>
-          <div v-if="product.status.since" class="row"><span>In use since</span><b>{{ product.status.since }}</b></div>
+          <div class="row"><span>{{ copy.facts.domain }}</span><b>{{ product.domain }}</b></div>
+          <div class="row"><span>{{ copy.facts.platform }}</span><b>{{ product.platform }}</b></div>
+          <div class="row"><span>{{ copy.facts.stage }}</span><b>{{ product.status.stage }}</b></div>
+          <div v-if="product.status.customers" class="row"><span>{{ copy.facts.customers }}</span><b>{{ product.status.customers }} {{ copy.facts.customersSuffix }}</b></div>
+          <div v-if="product.status.since" class="row"><span>{{ copy.facts.since }}</span><b>{{ product.status.since }}</b></div>
         </div>
       </div>
     </header>
@@ -76,33 +78,33 @@ watchEffect(() => {
     <section class="wrap wide sec tight">
       <div class="rows">
         <div class="r" data-reveal>
-          <div class="eyebrow">Overview</div>
+          <div class="eyebrow">{{ copy.sections.overview }}</div>
           <p class="big">{{ product.summary }}</p>
         </div>
         <div class="r" data-reveal>
-          <div class="eyebrow">Status</div>
+          <div class="eyebrow">{{ copy.sections.status }}</div>
           <div class="status">
-            <div><span class="mono">Stage</span><p><span class="stage" :class="stageClass(product.status.stage)">{{ product.status.stage }}</span><br />{{ stageMeaning[product.status.stage] }}.</p></div>
-            <div><span class="mono">Current work</span><p>{{ product.status.development }}</p></div>
-            <div><span class="mono">In use</span><p>{{ product.status.usage }}</p></div>
+            <div><span class="mono">{{ copy.status.stage }}</span><p><span class="stage" :class="stageClass(product.status.stage)">{{ product.status.stage }}</span><br />{{ stageMeaning[product.status.stage] }}.</p></div>
+            <div><span class="mono">{{ copy.status.work }}</span><p>{{ product.status.development }}</p></div>
+            <div><span class="mono">{{ copy.status.usage }}</span><p>{{ product.status.usage }}</p></div>
           </div>
         </div>
         <div class="r" data-reveal>
-          <div class="eyebrow">Problem</div>
+          <div class="eyebrow">{{ copy.sections.problem }}</div>
           <p class="body">{{ product.challenge }}</p>
         </div>
         <div class="r" data-reveal>
-          <div class="eyebrow">Build</div>
+          <div class="eyebrow">{{ copy.sections.build }}</div>
           <ol class="steps">
             <li v-for="(a, i) in product.approach" :key="i"><span class="n">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ a }}</p></li>
           </ol>
         </div>
         <div class="r" data-reveal>
-          <div class="eyebrow">Outcome</div>
+          <div class="eyebrow">{{ copy.sections.outcome }}</div>
           <p class="body ink">{{ product.outcome }}</p>
         </div>
         <div class="r" data-reveal>
-          <div class="eyebrow">Stack</div>
+          <div class="eyebrow">{{ copy.sections.stack }}</div>
           <div class="chips"><span v-for="s in product.stack" :key="s" class="chip">{{ s }}</span></div>
         </div>
       </div>
@@ -117,9 +119,9 @@ watchEffect(() => {
       </div>
     </section>
 
-    <nav class="wrap wide pn" aria-label="More">
-      <RouterLink :to="`/products/${prev.slug}`"><span class="mono">← Previous</span><b>{{ prev.name }}</b></RouterLink>
-      <RouterLink :to="`/products/${next.slug}`" class="right"><span class="mono">Next →</span><b>{{ next.name }}</b></RouterLink>
+    <nav class="wrap wide pn" :aria-label="copy.moreLabel">
+      <RouterLink :to="`/products/${prev.slug}`"><span class="mono">{{ copy.prev }}</span><b>{{ prev.name }}</b></RouterLink>
+      <RouterLink :to="`/products/${next.slug}`" class="right"><span class="mono">{{ copy.next }}</span><b>{{ next.name }}</b></RouterLink>
     </nav>
 
     <CtaBlock />

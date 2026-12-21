@@ -100,11 +100,6 @@ export const achievements: Achievement[] = [
   },
 ]
 
-export const credentials = [
-  { title: 'AWS Cloud Practitioner (Cloud Quest)', issuer: 'Amazon Web Services' },
-  { title: 'Enterprise Design Thinking Practitioner', issuer: 'IBM' },
-]
-
 export interface Milestone {
   date: string
   title: string
@@ -171,11 +166,36 @@ export const tickerTerms = [
   'Model optimisation', 'GPU orchestration', 'Evaluation & tracing', 'Web-native AI',
 ]
 
-/** The delivery pipeline shown on the home page. Each step points at real work. */
+/** The pipeline shown on the home page. Every figure comes from one of our case studies. */
 export const pipeline = [
-  { k: 'Ingest', body: 'Filings, invoices, drawings, images and video become structured inputs.', stat: '0.87', unit: 'context precision', ref: 'lexforge' },
-  { k: 'Reason', body: 'Retrieval and agents with deterministic plans and cited answers.', stat: '0.996', unit: 'faithfulness', ref: 'lexforge' },
-  { k: 'Serve', body: 'Cache-aware routing and batching across GPU workers.', stat: '−42%', unit: 'time to first token', ref: 'dynamo-bench' },
-  { k: 'Optimise', body: 'Fused kernels and graph rewrites, measured on the target hardware.', stat: '6.3×', unit: 'less GPU time', ref: 'triton-inference-lab' },
-  { k: 'Observe', body: 'Evaluation, tracing and cost controls on every release.', stat: '−33%', unit: 'inference latency', ref: 'ai-autopsy' },
+  {
+    k: 'Ingest', title: 'Documents become structure.',
+    body: 'Filings are parsed into metadata, contents and a heading tree. Retrieval merges dense vectors and BM25, then re-ranks with a cross-encoder.',
+    stat: '0.87', unit: 'context precision', note: 'LexForge · Fortune-50 10-K · n = 50',
+    tags: ['Heading-aware chunks', 'Hybrid retrieval', 'Cross-encoder'], ref: 'lexforge',
+  },
+  {
+    k: 'Reason', title: 'Models suggest. Code decides.',
+    body: 'A state machine plans the path through the document. Every model step is validated in code, and every answer cites its section and page.',
+    stat: '0.996', unit: 'faithfulness', note: 'LexForge · hard multi-hop set · n = 19',
+    tags: ['LangGraph', 'Cited answers', 'RAGAS'], ref: 'lexforge',
+  },
+  {
+    k: 'Serve', title: 'Route to the warm cache.',
+    body: 'Requests that share a prefix go to the GPU worker already holding its KV cache, so the prompt is not computed twice.',
+    stat: '−42%', unit: 'time to first token', note: 'Dynamo Bench · +46 pp cache hits · p < 0.01',
+    tags: ['NVIDIA Dynamo', 'vLLM', 'KV-aware routing'], ref: 'dynamo-bench',
+  },
+  {
+    k: 'Profile', title: 'Find the slow layer.',
+    body: 'Models are profiled op by op on the target hardware, then the graph is rewritten. Outputs stay identical.',
+    stat: '−33%', unit: 'inference latency', note: 'AI Autopsy · 7.5 → 5.0 ms · +50% throughput',
+    tags: ['ONNX Runtime', 'WebGPU', 'Graph rewrites'], ref: 'ai-autopsy',
+  },
+  {
+    k: 'Fuse', title: 'Fewer kernels. Less memory traffic.',
+    body: 'Chains of small GPU kernels are fused into one Triton kernel and verified against strong baselines before any speed claim.',
+    stat: '6.3×', unit: 'less GPU time', note: 'Triton Inference Lab · 6 kernels → 1 · 11.10 → 1.76 µs',
+    tags: ['Triton', 'CUDA', 'Nsight Compute'], ref: 'triton-inference-lab',
+  },
 ]

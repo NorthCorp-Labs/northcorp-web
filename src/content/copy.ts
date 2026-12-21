@@ -1,0 +1,211 @@
+/**
+ * All page wording for ncorplabs.com lives here.
+ * Company facts and figures are in ./site.ts, products and case studies in ./products.ts.
+ * Edit text here; no page needs to change.
+ */
+import { company } from './site'
+
+export interface Link { label: string; to: string }
+
+// ───────── global ─────────
+export const nav = {
+  homeLabel: `${company.name} home`,
+  menuLabel: 'Menu',
+  links: [
+    { label: 'Products', to: '/products' },
+    { label: 'Results', to: '/achievements' },
+    { label: 'Company', to: '/company' },
+    { label: 'Careers', to: '/careers' },
+  ] as Link[],
+  cta: { label: 'Contact', to: '/contact' } as Link,
+}
+
+export const footer = {
+  columns: [
+    {
+      heading: 'Company',
+      links: [
+        { label: 'About', to: '/company' },
+        { label: 'Results', to: '/achievements' },
+        { label: 'Careers', to: '/careers' },
+        { label: 'Contact', to: '/contact' },
+      ] as Link[],
+    },
+  ],
+}
+
+export const cta = {
+  title: 'Build with NorthCorp.',
+  sub: 'Tell us the workload. We reply within two business days.',
+  primary: { label: 'Start a conversation', to: '/contact' } as Link,
+}
+
+export const crumbsRoot = company.name
+
+/** Browser tab titles, keyed by route. */
+export const titles = {
+  home: `${company.name}: ${company.tagline}`,
+  products: 'Products',
+  workspace: 'LexForge workspace',
+  results: 'Results',
+  company: 'Company',
+  careers: 'Careers',
+  contact: 'Contact',
+  notFound: 'Not found',
+}
+
+// ───────── home ─────────
+export const home = {
+  hero: {
+    eyebrow: `${company.name} · Islamabad`,
+    title: ['Precision software.', 'Efficient compute.'],
+    primary: { label: 'View products', to: '/products' } as Link,
+    secondary: { label: 'Contact', to: '/contact' } as Link,
+  },
+  statement: {
+    eyebrow: 'Approach',
+    text: 'We write software that does more with every GPU cycle, token and millisecond. Then we measure it.',
+    accent: ['GPU', 'token', 'millisecond', 'measure'],
+  },
+  products: { eyebrow: 'Products', title: 'Built and run by NorthCorp.', allLabel: 'All', moreCount: 6 },
+  pipeline: {
+    eyebrow: 'Pipeline',
+    title: 'Every stage, measured.',
+    sub: 'Five stages of a production AI system. Each with a result from our own work.',
+  },
+  results: { eyebrow: 'Results', title: 'Measured on real workloads.', link: 'All results', count: 4 },
+  operations: {
+    eyebrow: 'Operations',
+    title: 'Engineered in Islamabad.',
+    sub: (countries: number) => `Running in ${countries} countries.`,
+  },
+}
+
+// ───────── products ─────────
+export const productsPage = {
+  crumb: 'Products',
+  title: 'Products and systems.',
+  lede: 'Our own products, research, and systems built for clients. Each page lists stage, current work and results.',
+  filters: [
+    { key: 'All', label: 'All' },
+    { key: 'Product', label: 'Products' },
+    { key: 'Research', label: 'Research' },
+    { key: 'Client solution', label: 'Client solutions' },
+  ] as const,
+  ctaTitle: 'Have a workload like these?',
+}
+
+export const caseStudy = {
+  crumb: 'Products',
+  workspace: 'Open workspace',
+  requestAccess: 'Request access',
+  facts: { domain: 'Domain', platform: 'Platform', stage: 'Stage', customers: 'Customers', customersSuffix: 'real customers', since: 'In use since' },
+  sections: { overview: 'Overview', status: 'Status', problem: 'Problem', build: 'Build', outcome: 'Outcome', stack: 'Stack' },
+  status: { stage: 'Stage', work: 'Current work', usage: 'In use' },
+  prev: '← Previous',
+  next: 'Next →',
+  moreLabel: 'More',
+}
+
+// ───────── results ─────────
+export const resultsPage = {
+  crumb: 'Results',
+  title: 'Results.',
+  lede: 'Each figure comes from a benchmark or a production system and links to its case study.',
+  noSource: 'Delivery record',
+  timeline: 'Timeline',
+}
+
+// ───────── company ─────────
+export const companyPage = {
+  crumb: 'Company',
+  lede: (countries: number) =>
+    `${company.name} is a software company in Islamabad. We build AI products and inference systems, and engineer them for clients in ${countries} countries.`,
+  facts: { founded: 'Founded', hq: 'Headquarters', shipped: 'Systems shipped', customers: 'Customers', email: 'Email' },
+  capabilities: { eyebrow: 'Capabilities', title: 'What we build.' },
+  principles: {
+    eyebrow: 'Principles',
+    title: 'How we work.',
+    items: [
+      { t: 'Measure first', b: 'Every claim has a benchmark behind it.' },
+      { t: 'Code decides', b: 'Models suggest. Deterministic code validates and acts.' },
+      { t: 'Efficient by default', b: 'Fewer kernels, fewer tokens, fewer round trips.' },
+      { t: 'Private by design', b: 'Self-hosted and on-device inference for sensitive data.' },
+    ],
+  },
+  engagement: { eyebrow: 'Engagement', title: 'Three steps.' },
+  locations: { eyebrow: 'Locations', title: 'Where we operate.' },
+  leadership: {
+    eyebrow: 'Leadership',
+    title: 'Leadership.',
+    people: [{ role: 'Founder & CEO', name: 'Ahsen Nazir' }],
+  },
+}
+
+// ───────── contact ─────────
+export const contactPage = {
+  crumb: 'Contact',
+  title: 'Contact.',
+  lede: 'Describe the workload and the constraint: latency, cost, accuracy or scale. We reply within two business days.',
+  topics: ['A new AI system', 'Inference performance', 'Engineering team', 'Something else'],
+  fallbackTopic: 'Something else',
+  regarding: (t: string) => `Regarding ${t}: `,
+  fields: { name: 'Name', org: 'Company', email: 'Work email', topic: 'Topic', details: 'Details' },
+  placeholder: 'Workload, timeline, current setup',
+  submit: 'Send',
+  hint: (email: string) => `Opens your email app with the message addressed to ${email}.`,
+  subject: (topic: string, from: string) => `[${topic}] Enquiry from ${from}`,
+  side: [
+    { label: 'Email', value: 'email' },
+    { label: 'Headquarters', value: 'hq' },
+    { label: 'Delivery', text: 'Worldwide' },
+    { label: 'Response', text: 'Two business days' },
+  ] as { label: string; value?: 'email' | 'hq'; text?: string }[],
+}
+
+// ───────── careers ─────────
+export const careersPage = {
+  crumb: 'Careers',
+  title: 'Careers.',
+  lede: 'We hire people who measure before they optimise. GPU computing sits at the centre of our work.',
+  /** Applications go to this address. */
+  email: company.email,
+  departments: [
+    {
+      name: 'Engineering',
+      areas: ['Inference Optimization', 'GPU Computing (CUDA / Triton)', 'Algorithms', 'Systems & Hardware', 'Front-end'],
+    },
+    { name: 'Marketing', areas: ['Technical Content', 'Developer Relations', 'Growth'] },
+    { name: 'IT', areas: ['GPU Infrastructure', 'Cloud & DevOps', 'Security'] },
+    { name: 'Other', areas: [] as string[] },
+  ],
+  fields: {
+    department: 'Department',
+    area: 'Focus',
+    name: 'Name',
+    email: 'Email',
+    link: 'Work you are proud of',
+    note: 'Note',
+  },
+  placeholders: {
+    link: 'Repository, paper, benchmark or portfolio URL',
+    note: 'What you have built, measured or shipped',
+  },
+  submit: 'Apply',
+  hint: (email: string) => `Opens your email app addressed to ${email}. Attach your CV before sending.`,
+  subject: (dept: string, area: string, name: string) => `[Careers] ${dept}${area ? ' / ' + area : ''}: ${name}`,
+  side: [
+    { label: 'Location', text: 'Islamabad · Remote' },
+    { label: 'Process', text: 'Application, technical call, work sample, offer' },
+    { label: 'Hardware', text: 'Real GPUs from day one' },
+  ],
+}
+
+// ───────── 404 ─────────
+export const notFoundPage = {
+  crumb: '404',
+  title: 'Page not found.',
+  lede: 'The link may be out of date.',
+  primary: { label: 'Home', to: '/' } as Link,
+  secondary: { label: 'Products', to: '/products' } as Link,
+}

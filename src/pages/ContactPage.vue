@@ -2,64 +2,66 @@
 import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import SiteFooter from '../components/SiteFooter.vue'
-import { company, regions } from '../content/site'
-import { products } from '../content/products'
+import { company } from '../content/site'
+import { crumbsRoot, contactPage as copy } from '../content/copy'
 
 const route = useRoute()
-
-const topics = ['A new AI system', 'Inference performance', 'Engineering team', ...products.filter((p) => p.kind !== 'Client solution').map((p) => p.name), 'Something else']
+const topics = copy.topics
 const initial = String(route.query.topic || '')
 
 const name = ref('')
 const org = ref('')
 const email = ref('')
-const topic = ref(topics.includes(initial) ? initial : initial ? 'Something else' : topics[0])
-const message = ref(initial && !topics.includes(initial) ? `Regarding ${initial}: ` : '')
+const topic = ref(topics.includes(initial) ? initial : initial ? copy.fallbackTopic : topics[0])
+const message = ref(initial && !topics.includes(initial) ? copy.regarding(initial) : '')
 
 const valid = computed(() => name.value.trim() && email.value.includes('@') && message.value.trim().length > 10)
 
 /** No form backend: compose a ready-to-send email in the visitor's mail client. */
 const mailto = computed(() => {
-  const subject = `[${topic.value}] Enquiry from ${org.value || name.value}`
-  const body = `Name: ${name.value}\nCompany: ${org.value}\nEmail: ${email.value}\nTopic: ${topic.value}\n\n${message.value}`
+  const subject = copy.subject(topic.value, org.value || name.value)
+  const f = copy.fields
+  const body = `${f.name}: ${name.value}\n${f.org}: ${org.value}\n${f.email}: ${email.value}\n${f.topic}: ${topic.value}\n\n${message.value}`
   return `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 })
+const sideValue = (k?: 'email' | 'hq') => (k === 'email' ? company.email : k === 'hq' ? company.hq : '')
 </script>
 
 <template>
   <main class="page">
     <header class="wrap wide page-head">
-      <div class="crumbs"><RouterLink to="/">NorthCorp Labs</RouterLink><span>/</span><span>Contact</span></div>
-      <h1 class="display">Contact.</h1>
-      <p class="lede">Describe the workload and the constraint: latency, cost, accuracy or scale. We reply within two business days.</p>
+      <div class="crumbs"><RouterLink to="/">{{ crumbsRoot }}</RouterLink><span>/</span><span>{{ copy.crumb }}</span></div>
+      <h1 class="display">{{ copy.title }}</h1>
+      <p class="lede">{{ copy.lede }}</p>
     </header>
 
     <section class="wrap wide contact">
       <form class="form" @submit.prevent>
         <div class="field-row">
-          <label><span>Name</span><input v-model="name" autocomplete="name" required /></label>
-          <label><span>Company</span><input v-model="org" autocomplete="organization" /></label>
+          <label><span>{{ copy.fields.name }}</span><input v-model="name" autocomplete="name" required /></label>
+          <label><span>{{ copy.fields.org }}</span><input v-model="org" autocomplete="organization" /></label>
         </div>
-        <label><span>Work email</span><input v-model="email" type="email" autocomplete="email" required /></label>
+        <label><span>{{ copy.fields.email }}</span><input v-model="email" type="email" autocomplete="email" required /></label>
         <label>
-          <span>Topic</span>
+          <span>{{ copy.fields.topic }}</span>
           <select v-model="topic"><option v-for="t in topics" :key="t">{{ t }}</option></select>
         </label>
         <label>
-          <span>Details</span>
-          <textarea v-model="message" rows="6" placeholder="Workload, timeline, current setup" required />
+          <span>{{ copy.fields.details }}</span>
+          <textarea v-model="message" rows="6" :placeholder="copy.placeholder" required />
         </label>
         <a class="btn btn-primary" :class="{ disabled: !valid }" :href="valid ? mailto : undefined" :aria-disabled="!valid">
-          Send <span class="arr">→</span>
+          {{ copy.submit }} <span class="arr">→</span>
         </a>
-        <p class="hint">Opens your email app with the message addressed to {{ company.email }}.</p>
+        <p class="hint">{{ copy.hint(company.email) }}</p>
       </form>
 
       <aside class="kv side">
-        <div class="row"><span>Email</span><b><a :href="`mailto:${company.email}`">{{ company.email }}</a></b></div>
-        <div class="row"><span>Headquarters</span><b>{{ company.hq }}</b></div>
-        <div class="row"><span>Delivery</span><b>{{ regions.slice(1).map((r) => r.name).join(', ') }}</b></div>
-        <div class="row"><span>Response</span><b>Two business days</b></div>
+        <div v-for="r in copy.side" :key="r.label" class="row">
+          <span>{{ r.label }}</span>
+          <b v-if="r.value === 'email'"><a :href="`mailto:${company.email}`">{{ company.email }}</a></b>
+          <b v-else>{{ r.text ?? sideValue(r.value) }}</b>
+        </div>
       </aside>
     </section>
 

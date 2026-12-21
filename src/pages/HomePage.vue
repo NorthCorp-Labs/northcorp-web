@@ -12,11 +12,12 @@ import { useReveal } from '../composables/useReveal'
 import { stageClass } from '../composables/stage'
 import { products, featuredProducts } from '../content/products'
 import { achievements, company, headlineStats, regions } from '../content/site'
+import { home } from '../content/copy'
 
 useReveal()
 const hero = ref<HTMLElement | null>(null)
-const more = products.filter((p) => !p.featured).slice(0, 6)
-const results = achievements.slice(0, 4)
+const more = products.filter((p) => !p.featured).slice(0, home.products.moreCount)
+const results = achievements.slice(0, home.results.count)
 </script>
 
 <template>
@@ -27,12 +28,12 @@ const results = achievements.slice(0, 4)
       <HeroCanvas v-else :host="hero" />
       <div class="hero-fade" />
       <div class="wrap wide hero-inner">
-        <div class="eyebrow" data-reveal>NorthCorp Labs · Islamabad</div>
-        <h1 class="display" data-reveal>Precision software.<br /><span class="dim">Efficient compute.</span></h1>
+        <div class="eyebrow" data-reveal>{{ home.hero.eyebrow }}</div>
+        <h1 class="display" data-reveal>{{ home.hero.title[0] }}<br /><span class="dim">{{ home.hero.title[1] }}</span></h1>
         <p class="lede" data-reveal>{{ company.positioning }}</p>
         <div class="acts" data-reveal>
-          <RouterLink class="btn btn-primary" to="/products">View products <span class="arr">→</span></RouterLink>
-          <RouterLink class="btn btn-ghost" to="/contact">Contact</RouterLink>
+          <RouterLink class="btn btn-primary" :to="home.hero.primary.to">{{ home.hero.primary.label }} <span class="arr">→</span></RouterLink>
+          <RouterLink class="btn btn-ghost" :to="home.hero.secondary.to">{{ home.hero.secondary.label }}</RouterLink>
         </div>
       </div>
       <div class="wrap wide hero-stats" data-reveal>
@@ -46,12 +47,8 @@ const results = achievements.slice(0, 4)
     <!-- STATEMENT -->
     <section class="sec statement">
       <div class="wrap wide">
-        <div class="eyebrow">Approach</div>
-        <ScrollWords
-          class="sw"
-          text="We write software that does more with every GPU cycle, token and millisecond. Then we measure it."
-          :accent="['GPU', 'token', 'millisecond', 'measure']"
-        />
+        <div class="eyebrow">{{ home.statement.eyebrow }}</div>
+        <ScrollWords class="sw" :text="home.statement.text" :accent="home.statement.accent" />
       </div>
     </section>
 
@@ -60,10 +57,10 @@ const results = achievements.slice(0, 4)
       <div class="wrap wide">
         <div class="sec-head">
           <div>
-            <div class="eyebrow">Products</div>
-            <h2 class="h2">Built and run by NorthCorp.</h2>
+            <div class="eyebrow">{{ home.products.eyebrow }}</div>
+            <h2 class="h2">{{ home.products.title }}</h2>
           </div>
-          <RouterLink class="link-arrow" to="/products">All {{ products.length }}</RouterLink>
+          <RouterLink class="link-arrow" to="/products">{{ home.products.allLabel }} {{ products.length }}</RouterLink>
         </div>
         <div class="cards">
           <div v-for="p in featuredProducts" :key="p.slug" data-reveal><ProductCard :product="p" /></div>
@@ -88,10 +85,10 @@ const results = achievements.slice(0, 4)
       <div class="wrap wide">
         <div class="sec-head">
           <div>
-            <div class="eyebrow">Results</div>
-            <h2 class="h2">Measured on real workloads.</h2>
+            <div class="eyebrow">{{ home.results.eyebrow }}</div>
+            <h2 class="h2">{{ home.results.title }}</h2>
           </div>
-          <RouterLink class="link-arrow" to="/achievements">All results</RouterLink>
+          <RouterLink class="link-arrow" to="/achievements">{{ home.results.link }}</RouterLink>
         </div>
         <div class="metrics">
           <div v-for="a in results" :key="a.title" class="m" data-reveal>
@@ -107,8 +104,8 @@ const results = achievements.slice(0, 4)
     <section class="sec rule">
       <div class="wrap wide ops">
         <div>
-          <div class="eyebrow">Operations</div>
-          <h2 class="h2">Engineered in Islamabad.<br /><span class="dim">Running in {{ regions.length }} countries.</span></h2>
+          <div class="eyebrow">{{ home.operations.eyebrow }}</div>
+          <h2 class="h2">{{ home.operations.title }}<br /><span class="dim">{{ home.operations.sub(regions.length) }}</span></h2>
         </div>
         <div class="kv" data-reveal>
           <div v-for="r in regions" :key="r.name" class="row">

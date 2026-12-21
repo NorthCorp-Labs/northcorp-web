@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { company } from '../content/site'
+import { cta } from '../content/copy'
 
-withDefaults(defineProps<{ title?: string; sub?: string }>(), {
-  title: 'Build with NorthCorp.',
-  sub: 'Tell us the workload. We reply within two business days.',
-})
+withDefaults(defineProps<{ title?: string; sub?: string }>(), { title: cta.title, sub: cta.sub })
 </script>
 
 <template>
@@ -14,7 +12,7 @@ withDefaults(defineProps<{ title?: string; sub?: string }>(), {
       <h2 class="h2">{{ title }}</h2>
       <p class="lede">{{ sub }}</p>
       <div class="acts">
-        <RouterLink class="btn btn-primary" to="/contact">Start a conversation <span class="arr">→</span></RouterLink>
+        <RouterLink class="btn btn-primary" :to="cta.primary.to">{{ cta.primary.label }} <span class="arr">→</span></RouterLink>
         <a class="btn btn-ghost" :href="`mailto:${company.email}`">{{ company.email }}</a>
       </div>
     </div>

@@ -2,13 +2,9 @@
 import { RouterLink } from 'vue-router'
 import NcLogo from './NcLogo.vue'
 import { company } from '../content/site'
-import { products } from '../content/products'
+import { footer } from '../content/copy'
 
 const year = new Date().getFullYear()
-const cols = [
-  { h: 'Products', l: products.filter((p) => p.kind !== 'Client solution').slice(0, 4).map((p) => ({ to: `/products/${p.slug}`, t: p.name })) },
-  { h: 'Company', l: [{ to: '/company', t: 'About' }, { to: '/achievements', t: 'Results' }, { to: '/products?kind=Client%20solution', t: 'Client work' }, { to: '/contact', t: 'Contact' }] },
-]
 </script>
 
 <template>
@@ -20,9 +16,9 @@ const cols = [
           <p>{{ company.tagline }}</p>
           <a class="mail" :href="`mailto:${company.email}`">{{ company.email }}</a>
         </div>
-        <div v-for="c in cols" :key="c.h" class="col">
-          <h4>{{ c.h }}</h4>
-          <RouterLink v-for="l in c.l" :key="l.to" :to="l.to">{{ l.t }}</RouterLink>
+        <div v-for="c in footer.columns" :key="c.heading" class="col">
+          <h4>{{ c.heading }}</h4>
+          <RouterLink v-for="l in c.links" :key="l.to" :to="l.to">{{ l.label }}</RouterLink>
         </div>
       </div>
       <div class="bottom">
@@ -36,7 +32,8 @@ const cols = [
 
 <style scoped>
 .foot { border-top: 1px solid var(--line); padding: 64px 0 28px; position: relative; z-index: 3; }
-.top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.top { display: grid; grid-template-columns: 1fr auto; gap: 40px; }
+.col { min-width: 160px; }
 .brand p { color: var(--ink-3); font-size: 13px; margin: 16px 0 6px; }
 .mail { font-size: 13px; color: var(--ink-2); text-decoration: none; }
 .mail:hover { color: var(--accent); }
@@ -47,8 +44,7 @@ const cols = [
 .bottom { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; gap: 24px; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
 .bottom span:first-child { margin-right: auto; }
 @media (max-width: 760px) {
-  .top { grid-template-columns: 1fr 1fr; }
-  .brand { grid-column: 1 / -1; }
+  .top { grid-template-columns: 1fr; }
   .bottom { flex-wrap: wrap; gap: 8px 16px; }
 }
 </style>

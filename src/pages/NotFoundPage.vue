@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import SiteFooter from '../components/SiteFooter.vue'
+import { notFoundPage as copy } from '../content/copy'
 </script>
 
 <template>
   <main class="page">
     <header class="wrap wide page-head nf">
-      <div class="crumbs"><span>404</span></div>
-      <h1 class="display">Page not found.</h1>
-      <p class="lede">The link may be out of date.</p>
+      <div class="crumbs"><span>{{ copy.crumb }}</span></div>
+      <h1 class="display">{{ copy.title }}</h1>
+      <p class="lede">{{ copy.lede }}</p>
       <div class="acts">
-        <RouterLink class="btn btn-primary" to="/">Home <span class="arr">→</span></RouterLink>
-        <RouterLink class="btn btn-ghost" to="/products">Products</RouterLink>
+        <RouterLink class="btn btn-primary" :to="copy.primary.to">{{ copy.primary.label }} <span class="arr">→</span></RouterLink>
+        <RouterLink class="btn btn-ghost" :to="copy.secondary.to">{{ copy.secondary.label }}</RouterLink>
       </div>
     </header>
     <SiteFooter />

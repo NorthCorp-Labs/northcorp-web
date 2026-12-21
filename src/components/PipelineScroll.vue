@@ -3,6 +3,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { pipeline } from '../content/site'
+import { home } from '../content/copy'
 import { findProduct } from '../content/products'
 
 const el = ref<HTMLElement | null>(null)
@@ -29,8 +30,9 @@ const name = (slug: string) => findProduct(slug)?.name ?? ''
     <div class="stick">
       <div class="wrap wide grid">
         <div class="left">
-          <div class="eyebrow">Pipeline</div>
-          <h2 class="h2">From raw input to<br /><span class="dim">served answer.</span></h2>
+          <div class="eyebrow">{{ home.pipeline.eyebrow }}</div>
+          <h2 class="h2">{{ home.pipeline.title }}</h2>
+          <p class="sub">{{ home.pipeline.sub }}</p>
           <ol class="steps">
             <li v-for="(s, i) in pipeline" :key="s.k" :class="{ on: i === active, done: i < active }">
               <span class="n">{{ String(i + 1).padStart(2, '0') }}</span>
@@ -42,10 +44,16 @@ const name = (slug: string) => findProduct(slug)?.name ?? ''
         <div class="right">
           <div v-for="(s, i) in pipeline" :key="s.k" class="card" :class="{ on: i === active }">
             <span class="mono">{{ String(i + 1).padStart(2, '0') }} / {{ s.k }}</span>
-            <div class="stat">{{ s.stat }}</div>
-            <div class="unit">{{ s.unit }}</div>
+            <h3 class="ttl">{{ s.title }}</h3>
             <p>{{ s.body }}</p>
-            <RouterLink :to="`/products/${s.ref}`" class="link-arrow">{{ name(s.ref) }}</RouterLink>
+            <div class="fig">
+              <div class="stat">{{ s.stat }}</div>
+              <div><div class="unit">{{ s.unit }}</div><div class="note">{{ s.note }}</div></div>
+            </div>
+            <div class="foot">
+              <div class="tags"><span v-for="t in s.tags" :key="t">{{ t }}</span></div>
+              <RouterLink :to="`/products/${s.ref}`" class="link-arrow">{{ name(s.ref) }}</RouterLink>
+            </div>
           </div>
         </div>
       </div>
@@ -68,18 +76,25 @@ const name = (slug: string) => findProduct(slug)?.name ?? ''
 .steps li.on .n { color: var(--accent); }
 .track { height: 1px; background: var(--line); }
 .fill { height: 100%; background: var(--accent); transform-origin: left; }
-.right { position: relative; height: 380px; }
+.right { position: relative; height: 440px; }
 .card {
-  position: absolute; inset: 0; display: grid; align-content: center; gap: 10px; padding: 48px;
+  position: absolute; inset: 0; display: grid; align-content: center; gap: 14px; padding: 44px;
   border: 1px solid var(--line); border-radius: var(--radius);
   background: radial-gradient(120% 80% at 100% 0%, rgba(63, 224, 140, 0.07), transparent 60%), var(--bg-2);
   opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity .6s var(--ease), transform .6s var(--ease), filter .6s var(--ease);
   pointer-events: none;
 }
 .card.on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
-.stat { font-size: clamp(56px, 7vw, 96px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; margin-top: 12px; }
+.sub { margin: -12px 0 0; color: var(--ink-3); font-size: 14px; max-width: 380px; }
+.ttl { margin: 6px 0 0; font-size: 24px; font-weight: 500; letter-spacing: -0.03em; }
+.card p { color: var(--ink-2); margin: 0; max-width: 480px; font-size: 14px; }
+.fig { display: flex; align-items: flex-end; gap: 20px; padding: 22px 0; margin-top: 6px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stat { font-size: clamp(48px, 5.6vw, 76px); font-weight: 500; letter-spacing: -0.05em; line-height: .9; }
 .unit { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .04em; }
-.card p { color: var(--ink-2); margin: 12px 0 8px; max-width: 420px; }
+.note { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tags span { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; }
 @media (max-width: 900px) {
   .pipe { height: auto; }
   .stick { position: static; height: auto; padding: 80px 0; }

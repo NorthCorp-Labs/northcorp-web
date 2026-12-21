@@ -5,37 +5,31 @@ import CtaBlock from '../components/CtaBlock.vue'
 import { useReveal } from '../composables/useReveal'
 import { capabilities, company, customerLine, operatingModel, regions } from '../content/site'
 import { products } from '../content/products'
+import { crumbsRoot, companyPage as copy } from '../content/copy'
 
 useReveal()
-
-const principles = [
-  { t: 'Measure first', b: 'Every claim has a benchmark behind it.' },
-  { t: 'Code decides', b: 'Models suggest. Deterministic code validates and acts.' },
-  { t: 'Efficient by default', b: 'Fewer kernels, fewer tokens, fewer round trips.' },
-  { t: 'Private by design', b: 'Self-hosted and on-device inference for sensitive data.' },
-]
 </script>
 
 <template>
   <main class="page">
     <header class="wrap wide page-head">
-      <div class="crumbs"><RouterLink to="/">NorthCorp Labs</RouterLink><span>/</span><span>Company</span></div>
+      <div class="crumbs"><RouterLink to="/">{{ crumbsRoot }}</RouterLink><span>/</span><span>{{ copy.crumb }}</span></div>
       <h1 class="display">{{ company.tagline.split('. ')[0] }}.<br /><span class="dim">{{ company.tagline.split('. ')[1] }}</span></h1>
-      <p class="lede">NorthCorp Labs is a software company in Islamabad. We build AI products and inference systems, and engineer them for clients in {{ regions.length - 1 }} countries.</p>
+      <p class="lede">{{ copy.lede(regions.length - 1) }}</p>
     </header>
 
     <section class="wrap wide">
       <div class="kv facts" data-reveal>
-        <div class="row"><span>Founded</span><b>{{ company.founded }}</b></div>
-        <div class="row"><span>Headquarters</span><b>{{ company.hq }}</b></div>
-        <div class="row"><span>Systems shipped</span><b>{{ products.length }}</b></div>
-        <div class="row"><span>Customers</span><b>{{ customerLine() }}</b></div>
-        <div class="row"><span>Email</span><b><a :href="`mailto:${company.email}`">{{ company.email }}</a></b></div>
+        <div class="row"><span>{{ copy.facts.founded }}</span><b>{{ company.founded }}</b></div>
+        <div class="row"><span>{{ copy.facts.hq }}</span><b>{{ company.hq }}</b></div>
+        <div class="row"><span>{{ copy.facts.shipped }}</span><b>{{ products.length }}</b></div>
+        <div class="row"><span>{{ copy.facts.customers }}</span><b>{{ customerLine() }}</b></div>
+        <div class="row"><span>{{ copy.facts.email }}</span><b><a :href="`mailto:${company.email}`">{{ company.email }}</a></b></div>
       </div>
     </section>
 
     <section class="wrap wide sec">
-      <div class="sec-head"><div><div class="eyebrow">Capabilities</div><h2 class="h2">What we build.</h2></div></div>
+      <div class="sec-head"><div><div class="eyebrow">{{ copy.capabilities.eyebrow }}</div><h2 class="h2">{{ copy.capabilities.title }}</h2></div></div>
       <div class="caps">
         <div v-for="c in capabilities" :key="c.title" class="cap" data-reveal>
           <div class="ic" v-html="c.icon" />
@@ -47,16 +41,16 @@ const principles = [
 
     <section class="wrap wide sec rule">
       <div class="split">
-        <div><div class="eyebrow">Principles</div><h2 class="h2">How we work.</h2></div>
+        <div><div class="eyebrow">{{ copy.principles.eyebrow }}</div><h2 class="h2">{{ copy.principles.title }}</h2></div>
         <div class="kv">
-          <div v-for="p in principles" :key="p.t" class="row" data-reveal><span>{{ p.t }}</span><b>{{ p.b }}</b></div>
+          <div v-for="p in copy.principles.items" :key="p.t" class="row" data-reveal><span>{{ p.t }}</span><b>{{ p.b }}</b></div>
         </div>
       </div>
     </section>
 
     <section class="wrap wide sec rule">
       <div class="split">
-        <div><div class="eyebrow">Engagement</div><h2 class="h2">Three steps.</h2></div>
+        <div><div class="eyebrow">{{ copy.engagement.eyebrow }}</div><h2 class="h2">{{ copy.engagement.title }}</h2></div>
         <div class="model">
           <div v-for="m in operatingModel" :key="m.step" class="step" data-reveal>
             <span class="mono">{{ m.step }}</span><h3 class="h3">{{ m.title }}</h3><p>{{ m.body }}</p>
@@ -67,7 +61,7 @@ const principles = [
 
     <section class="wrap wide sec rule">
       <div class="split">
-        <div><div class="eyebrow">Locations</div><h2 class="h2">Where we operate.</h2></div>
+        <div><div class="eyebrow">{{ copy.locations.eyebrow }}</div><h2 class="h2">{{ copy.locations.title }}</h2></div>
         <div class="kv">
           <div v-for="r in regions" :key="r.name" class="row" data-reveal><span>{{ r.role }}</span><b>{{ r.name }}</b></div>
         </div>
@@ -76,9 +70,9 @@ const principles = [
 
     <section class="wrap wide sec rule">
       <div class="split">
-        <div><div class="eyebrow">Leadership</div><h2 class="h2">Leadership.</h2></div>
+        <div><div class="eyebrow">{{ copy.leadership.eyebrow }}</div><h2 class="h2">{{ copy.leadership.title }}</h2></div>
         <div class="kv" data-reveal>
-          <div class="row"><span>Founder & CEO</span><b>Ahsen Nazir</b></div>
+          <div v-for="p in copy.leadership.people" :key="p.name" class="row"><span>{{ p.role }}</span><b>{{ p.name }}</b></div>
         </div>
       </div>
     </section>

@@ -6,17 +6,13 @@ import CtaBlock from '../components/CtaBlock.vue'
 import ProductCard from '../components/ProductCard.vue'
 import { useReveal } from '../composables/useReveal'
 import { products, type Kind } from '../content/products'
+import { crumbsRoot, productsPage as copy } from '../content/copy'
 
 const { rescan } = useReveal()
 const route = useRoute()
 const router = useRouter()
 
-const filters: { key: Kind | 'All'; label: string }[] = [
-  { key: 'All', label: 'All' },
-  { key: 'Product', label: 'Products' },
-  { key: 'Research', label: 'Research' },
-  { key: 'Client solution', label: 'Client solutions' },
-]
+const filters = copy.filters as readonly { key: Kind | 'All'; label: string }[]
 const active = computed<Kind | 'All'>(() => (route.query.kind as Kind) || 'All')
 const list = computed(() => (active.value === 'All' ? products : products.filter((p) => p.kind === active.value)))
 const count = (k: Kind | 'All') => (k === 'All' ? products.length : products.filter((p) => p.kind === k).length)
@@ -29,9 +25,9 @@ function pick(k: Kind | 'All') {
 <template>
   <main class="page">
     <header class="wrap wide page-head">
-      <div class="crumbs"><RouterLink to="/">NorthCorp Labs</RouterLink><span>/</span><span>Products</span></div>
-      <h1 class="display">Products and systems.</h1>
-      <p class="lede">Our own products, research, and systems built for clients. Each page lists stage, current work and results.</p>
+      <div class="crumbs"><RouterLink to="/">{{ crumbsRoot }}</RouterLink><span>/</span><span>{{ copy.crumb }}</span></div>
+      <h1 class="display">{{ copy.title }}</h1>
+      <p class="lede">{{ copy.lede }}</p>
     </header>
 
     <section class="wrap wide">
@@ -46,7 +42,7 @@ function pick(k: Kind | 'All') {
       </div>
     </section>
 
-    <CtaBlock title="Have a workload like these?" />
+    <CtaBlock :title="copy.ctaTitle" />
     <SiteFooter />
   </main>
 </template>
