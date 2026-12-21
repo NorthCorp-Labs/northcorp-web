@@ -22,9 +22,8 @@ defineProps<{ product: Product }>()
 <style scoped>
 .card { display: grid; gap: 12px; text-decoration: none; color: inherit; }
 .media { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: border-color .3s; }
-.media :deep(img) { filter: saturate(.85) brightness(.9); transition: transform .8s var(--ease), filter .4s; }
 .card:hover .media { border-color: var(--line-2); }
-.card:hover .media :deep(img) { transform: scale(1.025); filter: none; }
+.card:hover .media :deep(img) { transform: scale(1.025); }
 .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
 .meta .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 p { margin: -4px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }

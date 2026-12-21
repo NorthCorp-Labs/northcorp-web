@@ -5,7 +5,7 @@ defineProps<{ product: Product; eager?: boolean }>()
 </script>
 
 <template>
-  <div class="cover">
+  <div class="cover nc-cover">
     <img
       :src="product.cover.src"
       :alt="product.cover.alt"

@@ -147,6 +147,16 @@ main.page { padding-top: var(--nav-h); }
 
 .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 
+/* ───────── project imagery: one tint for all, near-original on hover ───────── */
+.nc-cover { position: relative; isolation: isolate; overflow: hidden; }
+.nc-cover img { filter: grayscale(1) brightness(.42) contrast(1.08); transition: filter .6s var(--ease), transform .8s var(--ease); }
+.nc-cover::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: #3d7a5c; mix-blend-mode: color; opacity: .7; transition: opacity .6s var(--ease);
+}
+.nc-cover:hover img, a:hover .nc-cover img { filter: saturate(.3) brightness(.92); }
+.nc-cover:hover::after, a:hover .nc-cover::after { opacity: 0; }
+
 /* ───────── motion ───────── */
 .reveal { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); }
 .reveal.in { opacity: 1; transform: none; filter: none; }

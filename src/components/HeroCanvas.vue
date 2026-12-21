@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Hero "operations" visual: a rotating dot globe with live links from Islamabad
- * to delivery regions, plus a bytecode trail that follows the cursor.
+ * to delivery regions. Under the cursor: a faint feature-map lens and a trail of bits.
  * Pure canvas, no dependencies. Pauses offscreen and honours reduced motion.
  */
 import { onBeforeUnmount, onMounted, ref } from 'vue'
@@ -66,7 +66,7 @@ function landDots(): V3[] {
   return pts
 }
 
-const GLYPHS = ['0x3F', '0xA9', '0x7E', '0x00', '0xFF', '0x1B', 'MOV', 'LD', 'ADD', 'FMA', 'JMP', 'RET', '01', '10', '1011', '0110', 'E4', 'C3', '9D', '42']
+const GLYPHS = ['0', '1', '0', '1', '01', '10', '011', '101', '1011', '0110', '0010', '1101']
 
 let raf = 0
 let running = false
@@ -172,44 +172,84 @@ onMounted(() => {
     })
   }
 
-  // ───── bytecode trail ─────
-  type P = { x: number; y: number; vx: number; vy: number; life: number; txt: string }
+  // ───── cursor: feature-map lens + bit trail ─────
+  type P = { x: number; y: number; vy: number; life: number; txt: string }
   const parts: P[] = []
   let lx = -1, ly = -1
-  const host = props.host || gc.parentElement!
+  let px = -1, py = -1 // pointer target
+  let mx = -1, my = -1 // eased lens centre
+  let inside = false, lens = 0
+  const CELL = 12, OUTER = 120, PAD = 26
+  // The parent's ref isn't set yet when this mounts, so find the hero section directly.
+  const host = props.host || gc.closest('section') || document.body
+  const hash = (a: number, b: number) => {
+    const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
+    return h - Math.floor(h)
+  }
   const onMove = (e: PointerEvent) => {
     const r = tc.getBoundingClientRect()
     const x = e.clientX - r.left, y = e.clientY - r.top
+    px = x; py = y; inside = true
+    if (mx < 0) { mx = x; my = y }
     if (lx < 0) { lx = x; ly = y }
     const d = Math.hypot(x - lx, y - ly)
-    const n = Math.min(4, Math.floor(d / 14))
+    const n = Math.min(3, Math.floor(d / 18))
     for (let i = 1; i <= n; i++) {
       parts.push({
-        x: lx + ((x - lx) * i) / n, y: ly + ((y - ly) * i) / n,
-        vx: (Math.random() - 0.5) * 0.25, vy: 0.15 + Math.random() * 0.35,
+        x: lx + ((x - lx) * i) / n + (Math.random() - 0.5) * 6,
+        y: ly + ((y - ly) * i) / n + (Math.random() - 0.5) * 6,
+        vy: 0.12 + Math.random() * 0.2,
         life: 1, txt: GLYPHS[(Math.random() * GLYPHS.length) | 0],
       })
     }
     if (n) { lx = x; ly = y }
-    if (parts.length > 140) parts.splice(0, parts.length - 140)
+    if (parts.length > 90) parts.splice(0, parts.length - 90)
     if (!running) start()
   }
-  const onLeave = () => { lx = ly = -1 }
+  const onLeave = () => { lx = ly = -1; inside = false }
+  const smooth = (e0: number, e1: number, v: number) => {
+    const k = Math.min(1, Math.max(0, (v - e0) / (e1 - e0)))
+    return k * k * (3 - 2 * k)
+  }
   function drawTrail(dt: number) {
     t.clearRect(0, 0, W, H)
-    t.font = `400 11px ${MONO}`
+
+    // feature-map lens: a grid fixed to the page, revealed around the cursor with a clear centre
+    lens += ((inside ? 1 : 0) - lens) * Math.min(1, dt / 220)
+    if (px >= 0) { mx += (px - mx) * Math.min(1, dt / 90); my += (py - my) * Math.min(1, dt / 90) }
+    if (lens > 0.01 && mx >= 0) {
+      const time = performance.now() / 1000
+      const c0 = Math.floor((mx - OUTER) / CELL), c1 = Math.ceil((mx + OUTER) / CELL)
+      const r0 = Math.floor((my - OUTER) / CELL), r1 = Math.ceil((my + OUTER) / CELL)
+      for (let cy = r0; cy <= r1; cy++) for (let cx = c0; cx <= c1; cx++) {
+        const x = cx * CELL + CELL / 2, y = cy * CELL + CELL / 2
+        const d = Math.hypot(x - mx, y - my)
+        if (d > OUTER || d < PAD) continue
+        const fall = smooth(PAD, PAD + 18, d) * (1 - smooth(OUTER * 0.55, OUTER, d))
+        const base = hash(cx, cy)
+        const act = Math.max(0, base * 0.75 + 0.25 * Math.sin(time * 1.4 + base * 12))
+        const a = act * fall * lens
+        if (a < 0.02) continue
+        const sz = CELL - 4
+        t.fillStyle = base > 0.93 ? `rgba(63,224,140,${a * 0.55})` : `rgba(236,238,241,${a * 0.16})`
+        t.fillRect(x - sz / 2, y - sz / 2, sz, sz)
+      }
+    }
+
+    // bit trail
+    t.font = `400 10px ${MONO}`
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i]
-      p.life -= dt / 1100; p.x += p.vx * dt * 0.06; p.y += p.vy * dt * 0.06
+      p.life -= dt / 1300; p.y += p.vy * dt * 0.06
       if (p.life <= 0) { parts.splice(i, 1); continue }
-      t.fillStyle = p.life > 0.85 ? `rgba(236,238,241,${p.life})` : `rgba(63,224,140,${p.life * 0.9})`
+      t.fillStyle = `rgba(236,238,241,${p.life * 0.45})`
       t.fillText(p.txt, p.x, p.y)
     }
   }
 
   let visible = true
   function frame(now: number) {
-    const dt = Math.min(64, now - last)
+    const dt = Math.max(0, Math.min(64, now - last))
     draw(now)
     drawTrail(dt)
     if (visible && !reduce) raf = requestAnimationFrame(frame)
@@ -253,4 +293,5 @@ onBeforeUnmount(() => {
 <style scoped>
 .hero-canvas { position: absolute; inset: 0; pointer-events: none; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.trail { z-index: 2; } /* above the hero's gradient overlay, below the text */
 </style>

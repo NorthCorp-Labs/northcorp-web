@@ -111,7 +111,7 @@ watchEffect(() => {
     <section v-if="shots.length" class="wrap wide sec tight">
       <div class="gallery">
         <figure v-for="g in shots" :key="g.src" :class="{ light: g.light }" data-reveal>
-          <div class="frame"><img :src="g.src" :alt="g.caption" loading="lazy" decoding="async" /></div>
+          <div class="frame nc-cover"><img :src="g.src" :alt="g.caption" loading="lazy" decoding="async" /></div>
           <figcaption>{{ g.caption }}</figcaption>
         </figure>
       </div>
