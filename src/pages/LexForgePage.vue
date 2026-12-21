@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import AppNav from '../components/AppNav.vue'
 import PdfPane from '../components/lexforge/PdfPane.vue'
 import ChatPane from '../components/lexforge/ChatPane.vue'
 import RiskPane from '../components/lexforge/RiskPane.vue'
@@ -65,8 +64,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="wrap wide">
-    <AppNav current="products" />
+  <div class="wrap wide lf-page">
 
     <header class="ph">
       <div class="crumbs">
@@ -191,10 +189,11 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.lf-page { padding-top: var(--nav-h); }
 /* page header */
 .ph { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
 .ph .crumbs {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
   display: flex; gap: 14px; margin-bottom: 32px;
 }
@@ -212,18 +211,18 @@ onMounted(async () => {
 .ph .lede { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 560px; margin: 0 0 32px; }
 .ph .tags { display: flex; gap: 8px; flex-wrap: wrap; }
 .tag {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--ink-2);
   border: 1px solid var(--line-2); padding: 6px 10px; border-radius: 99px;
 }
 .tag.live::before {
   content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 99px;
   background: var(--accent); margin-right: 8px; vertical-align: middle;
-  box-shadow: 0 0 0 3px rgba(37, 211, 230, 0.18);
+  box-shadow: 0 0 0 3px rgba(63, 224, 140, 0.18);
 }
 .ph-meta {
   display: grid; gap: 16px; padding-top: 8px;
-  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3);
+  font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--ink-3);
 }
 .ph-meta .row {
   display: flex; justify-content: space-between; gap: 24px;
@@ -242,15 +241,15 @@ onMounted(async () => {
 }
 .bench .v sup {
   font-size: 0.45em; color: var(--accent); font-weight: 400; letter-spacing: 0;
-  vertical-align: top; margin-left: 4px; font-family: 'JetBrains Mono', monospace;
+  vertical-align: top; margin-left: 4px; font-family: 'Geist Mono', monospace;
 }
 .bench .l {
-  margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  margin-top: 12px; font-family: 'Geist Mono', monospace; font-size: 11px;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3);
 }
 .bench .delta {
   display: inline-block; margin-left: 8px;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  font-family: 'Geist Mono', monospace; font-size: 11px;
   color: var(--accent); padding: 2px 6px; border: 1px solid var(--accent);
   border-radius: 2px; vertical-align: middle;
 }
@@ -263,12 +262,12 @@ onMounted(async () => {
 }
 .demo-head .tag-row {
   display: flex; gap: 14px; align-items: center;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
 }
 .demo-head .dot {
   width: 8px; height: 8px; border-radius: 99px; background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(37, 211, 230, 0.15);
+  box-shadow: 0 0 0 4px rgba(63, 224, 140, 0.15);
 }
 .demo-head h2 {
   font-family: 'Geist', sans-serif; font-weight: 400;
@@ -284,7 +283,7 @@ onMounted(async () => {
 
 .demo-foot {
   margin-top: 18px; display: flex; justify-content: space-between; gap: 18px;
-  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em;
+  font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--ink-3);
   padding-top: 14px; border-top: 1px solid var(--line);
 }
@@ -297,7 +296,7 @@ onMounted(async () => {
   margin-bottom: 64px; align-items: start;
 }
 .how-tag {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
   padding-top: 14px; border-top: 1px solid var(--line-2);
 }
@@ -314,7 +313,7 @@ onMounted(async () => {
 }
 .step { padding: 28px 24px; border-right: 1px solid var(--line); position: relative; }
 .step:last-child { border-right: none; }
-.step .n { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 32px; }
+.step .n { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 32px; }
 .step h4 { font-family: 'Geist', sans-serif; font-weight: 500; font-size: 18px; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--ink); }
 .step p { font-size: 13px; line-height: 1.55; color: var(--ink-2); margin: 0; }
 
@@ -326,13 +325,13 @@ footer { margin-top: 96px; padding: 56px 0 32px; border-top: 1px solid var(--lin
 }
 .foot-base {
   padding-top: 24px; display: flex; justify-content: space-between; align-items: center;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3);
+  font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--ink-3);
   letter-spacing: 0.12em; text-transform: uppercase;
 }
 .back-link {
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--ink-2); text-decoration: none;
-  font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em;
+  font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .back-link:hover { color: var(--ink); }

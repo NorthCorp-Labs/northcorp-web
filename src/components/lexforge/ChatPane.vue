@@ -194,7 +194,7 @@ function onSubmit() {
 .pane-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 14px 18px; border-bottom: 1px solid var(--panel-line);
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
 }
 .ttl { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
@@ -220,7 +220,7 @@ function onSubmit() {
   white-space: pre-wrap; word-wrap: break-word;
 }
 .who {
-  font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em;
+  font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.15em;
   text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px;
 }
 .msg.user .who { text-align: right; }
@@ -229,7 +229,7 @@ function onSubmit() {
 /* "thinking…" blinker (pre-status) */
 .thinking {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--accent);
   animation: think 1.1s ease-in-out infinite;
 }
@@ -244,7 +244,7 @@ function onSubmit() {
   display: flex; flex-direction: column; gap: 8px;
 }
 .refs-label {
-  font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
 }
 .refs-row {
@@ -252,12 +252,12 @@ function onSubmit() {
 }
 .ref-bubble {
   display: inline-block;
-  background: rgba(37, 211, 230, 0.08);
+  background: rgba(63, 224, 140, 0.08);
   color: var(--accent);
   border: 1px solid var(--accent);
   padding: 3px 9px;
   border-radius: 99px;
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.3;
+  font-family: 'Geist Mono', monospace; font-size: 10px; line-height: 1.3;
   letter-spacing: 0.02em;
   max-width: 100%;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -268,12 +268,12 @@ function onSubmit() {
 /* live progress label (status events from the agent graph) */
 .status {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--accent);
 }
 .status::before {
   content: ''; width: 6px; height: 6px; border-radius: 99px;
-  background: var(--accent); box-shadow: 0 0 0 3px rgba(37, 211, 230, 0.18);
+  background: var(--accent); box-shadow: 0 0 0 3px rgba(63, 224, 140, 0.18);
   animation: pulse 1.1s ease-in-out infinite;
 }
 @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
@@ -291,7 +291,7 @@ function onSubmit() {
 .suggest-label {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   width: 100%; background: transparent; border: none; padding: 0;
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px;
   cursor: default; text-align: left;
 }
@@ -301,7 +301,7 @@ function onSubmit() {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   text-align: left; background: transparent; color: var(--ink-2);
   border: 1px solid var(--line-2); border-radius: 99px;
-  padding: 9px 14px; font-family: 'Inter Tight', sans-serif; font-size: 12.5px; cursor: pointer;
+  padding: 9px 14px; font-family: 'Geist', sans-serif; font-size: 12.5px; cursor: pointer;
   transition: all 0.18s;
 }
 .suggest button:hover:not(:disabled) {
@@ -309,7 +309,7 @@ function onSubmit() {
 }
 .suggest button:disabled { opacity: 0.5; cursor: not-allowed; }
 .suggest button .ar {
-  color: var(--ink-3); font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--ink-3); font-family: 'Geist Mono', monospace; font-size: 11px;
   transition: transform 0.2s, color 0.2s;
 }
 .suggest button:hover:not(:disabled) .ar { color: var(--accent); transform: translateX(2px); }

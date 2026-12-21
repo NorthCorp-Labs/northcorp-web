@@ -194,7 +194,7 @@ async function onSaveKey() {
   border: 1px solid var(--line-2); border-radius: 4px;
   padding: 32px 28px 28px;
   color: var(--ink);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(37, 211, 230, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(63, 224, 140, 0.08);
   backdrop-filter: blur(14px);
 }
 
@@ -209,7 +209,7 @@ async function onSaveKey() {
 
 .ak-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 10px;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3);
   margin-bottom: 16px;
 }
@@ -231,7 +231,7 @@ async function onSaveKey() {
 .ak-banner-body { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .ak-eyebrow .dot {
   width: 6px; height: 6px; border-radius: 99px;
-  background: var(--accent); box-shadow: 0 0 0 3px rgba(37, 211, 230, 0.18);
+  background: var(--accent); box-shadow: 0 0 0 3px rgba(63, 224, 140, 0.18);
 }
 
 .ak-title {
@@ -245,7 +245,7 @@ async function onSaveKey() {
 
 .ak-field { display: grid; gap: 6px; margin-bottom: 14px; }
 .ak-field label {
-  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  font-family: 'Geist Mono', monospace; font-size: 10px;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3);
 }
 .ak-field input {
@@ -272,12 +272,12 @@ async function onSaveKey() {
 }
 .ak-cta:hover:not(:disabled) { background: var(--accent-2); }
 .ak-cta:disabled { opacity: 0.6; cursor: not-allowed; }
-.ak-cta .arr { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.ak-cta .arr { font-family: 'Geist Mono', monospace; font-size: 12px; }
 
 .ak-divider {
   display: flex; align-items: center; gap: 12px;
   margin: 18px 0 14px; color: var(--ink-3);
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
 }
 .ak-divider::before, .ak-divider::after {
   content: ''; flex: 1; height: 1px; background: var(--line);

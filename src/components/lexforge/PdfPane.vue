@@ -204,7 +204,7 @@ onBeforeUnmount(() => {
 .pdf-toolbar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 18px; border-bottom: 1px solid var(--panel-line);
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3);
+  font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--ink-3);
 }
 .filename {
   display: flex; align-items: center; gap: 8px;
@@ -250,9 +250,9 @@ onBeforeUnmount(() => {
 /* Search highlight overlay — cyan accent, slightly inflated so it reads
    as a marker pen swipe over the underlying text. */
 .pdf-text-layer .pdf-highlight {
-  background: rgba(37, 211, 230, 0.45);
+  background: rgba(63, 224, 140, 0.45);
   border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(37, 211, 230, 0.6);
+  box-shadow: 0 0 0 1px rgba(63, 224, 140, 0.6);
   color: transparent;
 }
 [data-theme='light'] .pdf-text-layer .pdf-highlight {

@@ -1,80 +1,54 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { company, regions } from '../content/site'
-import { featuredProducts } from '../content/products'
+import NcLogo from './NcLogo.vue'
+import { company } from '../content/site'
+import { products } from '../content/products'
+
+const year = new Date().getFullYear()
+const cols = [
+  { h: 'Products', l: products.filter((p) => p.kind !== 'Client solution').slice(0, 4).map((p) => ({ to: `/products/${p.slug}`, t: p.name })) },
+  { h: 'Company', l: [{ to: '/company', t: 'About' }, { to: '/achievements', t: 'Results' }, { to: '/products?kind=Client%20solution', t: 'Client work' }, { to: '/contact', t: 'Contact' }] },
+]
 </script>
 
 <template>
-  <footer class="site-footer">
-    <div class="foot-grid">
-      <div class="about">
-        <h4>{{ company.name }}</h4>
-        <p>
-          {{ company.positioning }} Headquartered in Islamabad, delivering offshore to customers in
-          {{ regions.slice(1).map((r) => r.name).join(', ') }}.
-        </p>
+  <footer class="foot">
+    <div class="wrap wide">
+      <div class="top">
+        <div class="brand">
+          <NcLogo />
+          <p>{{ company.tagline }}</p>
+          <a class="mail" :href="`mailto:${company.email}`">{{ company.email }}</a>
+        </div>
+        <div v-for="c in cols" :key="c.h" class="col">
+          <h4>{{ c.h }}</h4>
+          <RouterLink v-for="l in c.l" :key="l.to" :to="l.to">{{ l.t }}</RouterLink>
+        </div>
       </div>
-      <div>
-        <h4>Products</h4>
-        <ul>
-          <li v-for="p in featuredProducts" :key="p.slug">
-            <RouterLink :to="`/products/${p.slug}`">{{ p.name }}</RouterLink>
-          </li>
-          <li><RouterLink to="/products">All products & work</RouterLink></li>
-        </ul>
+      <div class="bottom">
+        <span>© {{ year }} {{ company.legal }}</span>
+        <span>{{ company.hq }}</span>
+        <span>{{ company.domain }}</span>
       </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><RouterLink to="/company">About</RouterLink></li>
-          <li><RouterLink to="/achievements">Achievements</RouterLink></li>
-          <li><RouterLink to="/company#offshore">Offshore delivery</RouterLink></li>
-          <li><RouterLink to="/contact">Contact</RouterLink></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a :href="`mailto:${company.email}`">{{ company.email }}</a></li>
-          <li><span>{{ company.hq }}</span></li>
-          <li><span>{{ company.domain }}</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="foot-mark" aria-hidden="true">NORTHCORP</div>
-
-    <div class="foot-base">
-      <div>© {{ new Date().getFullYear() }} {{ company.legal }} · All rights reserved</div>
-      <div>Islamabad · Offshore · Web</div>
     </div>
   </footer>
 </template>
 
 <style scoped>
-.site-footer { margin-top: 24px; padding: 48px 0 28px; border-top: 1px solid var(--line); }
-.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 32px; }
-h4 {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--ink-3); margin: 0 0 20px; font-weight: 400;
-}
-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-a, span { color: var(--ink-2); text-decoration: none; font-size: 14px; transition: color 0.2s; }
-a:hover { color: var(--ink); }
-.about p { color: var(--ink-2); font-size: 14px; line-height: 1.6; max-width: 40ch; margin: 0; }
-.foot-mark {
-  font-family: 'Geist', sans-serif; font-weight: 600; font-size: clamp(56px, 11vw, 150px);
-  line-height: 0.85; letter-spacing: -0.06em; color: transparent;
-  -webkit-text-stroke: 1px var(--line-2); margin: 8px 0 24px; text-align: center; user-select: none;
-}
-.foot-base {
-  padding-top: 28px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3);
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
-@media (max-width: 900px) {
-  .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-  .about { grid-column: 1 / -1; }
+.foot { border-top: 1px solid var(--line); padding: 64px 0 28px; position: relative; z-index: 3; }
+.top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.brand p { color: var(--ink-3); font-size: 13px; margin: 16px 0 6px; }
+.mail { font-size: 13px; color: var(--ink-2); text-decoration: none; }
+.mail:hover { color: var(--accent); }
+.col { display: grid; align-content: start; gap: 10px; }
+.col h4 { margin: 0 0 4px; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.col a { font-size: 13px; color: var(--ink-2); text-decoration: none; }
+.col a:hover { color: var(--ink); }
+.bottom { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; gap: 24px; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+.bottom span:first-child { margin-right: auto; }
+@media (max-width: 760px) {
+  .top { grid-template-columns: 1fr 1fr; }
+  .brand { grid-column: 1 / -1; }
+  .bottom { flex-wrap: wrap; gap: 8px 16px; }
 }
 </style>

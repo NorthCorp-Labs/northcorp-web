@@ -5,12 +5,12 @@ const SITE = 'NorthCorp Labs'
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', component: () => import('./pages/HomePage.vue'), meta: { title: `${SITE}: AI products for the web` } },
-    { path: '/products', component: () => import('./pages/ProductsPage.vue'), meta: { title: `Products & work · ${SITE}` } },
+    { path: '/', component: () => import('./pages/HomePage.vue'), meta: { title: `${SITE}: Precision software. Efficient compute.` } },
+    { path: '/products', component: () => import('./pages/ProductsPage.vue'), meta: { title: `Products · ${SITE}` } },
     // Hands-on LexForge workspace (live backend, access-key gated).
     { path: '/products/lexforge/workspace', component: () => import('./pages/LexForgePage.vue'), meta: { title: `LexForge workspace · ${SITE}` } },
     { path: '/products/:slug', component: () => import('./pages/CaseStudyPage.vue') },
-    { path: '/achievements', component: () => import('./pages/AchievementsPage.vue'), meta: { title: `Achievements · ${SITE}` } },
+    { path: '/achievements', component: () => import('./pages/AchievementsPage.vue'), meta: { title: `Results · ${SITE}` } },
     { path: '/company', component: () => import('./pages/CompanyPage.vue'), meta: { title: `Company · ${SITE}` } },
     { path: '/contact', component: () => import('./pages/ContactPage.vue'), meta: { title: `Contact · ${SITE}` } },
     // Old URLs from the previous site.

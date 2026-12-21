@@ -244,7 +244,7 @@ onMounted(() => {
 .pane-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 14px 18px; border-bottom: 1px solid var(--panel-line);
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
 }
 .ttl { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
@@ -274,7 +274,7 @@ onMounted(() => {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .risk-verdict-tag {
-  font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
   padding: 2px 6px; border: 1px solid var(--ink-3); border-radius: 2px;
 }
@@ -283,7 +283,7 @@ onMounted(() => {
   letter-spacing: -0.03em; color: var(--ink);
 }
 .risk-verdict-score i {
-  font-style: normal; font-family: 'JetBrains Mono', monospace;
+  font-style: normal; font-family: 'Geist Mono', monospace;
   font-size: 11px; color: var(--ink-3); margin-left: 2px;
 }
 .risk-verdict p {
@@ -310,9 +310,9 @@ onMounted(() => {
   font-family: 'Geist', sans-serif; font-weight: 300; font-size: 46px; line-height: 1;
   letter-spacing: -0.03em; color: var(--ink); display: flex; align-items: baseline; gap: 6px;
 }
-.risk-score .v span { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--risk-med); }
+.risk-score .v span { font-family: 'Geist Mono', monospace; font-size: 14px; color: var(--risk-med); }
 .risk-score .l {
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
+  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3);
 }
 .risk-summary .body { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); margin: 0; }
@@ -325,12 +325,12 @@ onMounted(() => {
 .risk-bar .me { background: var(--risk-med); }
 .risk-bar .hi { background: var(--risk-high); }
 .risk-legend {
-  display: flex; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  display: flex; gap: 14px; font-family: 'Geist Mono', monospace; font-size: 10px;
   color: var(--ink-3); letter-spacing: 0.1em;
 }
 .risk-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
 .delta-row {
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
   color: var(--ink-3); margin-top: 8px;
 }
 
@@ -340,7 +340,7 @@ onMounted(() => {
 .risk-tab {
   background: transparent; border: 0; cursor: pointer;
   padding: 8px 12px; margin-bottom: -1px;
-  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em;
+  font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--ink-3);
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
@@ -357,7 +357,7 @@ onMounted(() => {
 .risk-item.open { background: var(--hover-tint-2); border-color: var(--panel-line); }
 .ri-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ri-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
-.ri-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); letter-spacing: 0.1em; flex-shrink: 0; width: 28px; }
+.ri-num { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--ink-3); letter-spacing: 0.1em; flex-shrink: 0; width: 28px; }
 .ri-title {
   font-family: 'Geist', sans-serif; font-weight: 500; font-size: 14.5px; letter-spacing: -0.015em;
   color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -369,7 +369,7 @@ onMounted(() => {
 .ri-meter i.on.me { background: var(--risk-med); }
 .ri-meter i.on.hi { background: var(--risk-high); }
 .ri-badge {
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+  font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
   text-transform: uppercase; padding: 3px 8px; border-radius: 99px; border: 1px solid currentColor;
 }
 .ri-badge.lo { color: var(--risk-low); }
@@ -397,7 +397,7 @@ onMounted(() => {
 }
 .ri-key em { font-style: italic; color: var(--ink); }
 .ri-key-tag {
-  font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em;
+  font-family: 'Geist Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--accent); flex-shrink: 0;
   padding: 2px 6px; border: 1px solid var(--accent); border-radius: 2px;
 }
@@ -409,7 +409,7 @@ onMounted(() => {
   background: var(--bg-2);
 }
 .ri-cites .c .src {
-  font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em;
+  font-family: 'Geist Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em;
   color: var(--accent); flex-shrink: 0; padding: 2px 6px;
   border: 1px solid var(--accent); border-radius: 2px; text-transform: uppercase;
 }
