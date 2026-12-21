@@ -1,35 +1,69 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import SiteFooter from '../components/SiteFooter.vue'
 import { crumbsRoot, careersPage as copy } from '../content/copy'
+import type { JobField, JobsFile, Opening } from '../types/jobs'
 
+// ── filter ──
 const dept = ref(copy.departments[0].name)
 const areas = computed(() => copy.departments.find((d) => d.name === dept.value)?.areas ?? [])
 const area = ref(areas.value[0] ?? '')
-watch(dept, () => (area.value = areas.value[0] ?? ''))
+watch(dept, () => { area.value = areas.value[0] ?? '' })
 
-const name = ref('')
-const email = ref('')
-const link = ref('')
-const note = ref('')
+// ── openings from public/jobs.json ──
+const data = ref<JobsFile | null>(null)
+const state = ref<'loading' | 'ready' | 'error'>('loading')
+onMounted(async () => {
+  try {
+    const res = await fetch(copy.source, { cache: 'no-cache' })
+    if (!res.ok) throw new Error(String(res.status))
+    const json = (await res.json()) as Partial<JobsFile>
+    data.value = { defaultFields: json.defaultFields ?? [], openings: json.openings ?? [] }
+    state.value = 'ready'
+  } catch {
+    state.value = 'error'
+  }
+})
 
-const valid = computed(() => name.value.trim() && email.value.includes('@') && (link.value.trim() || note.value.trim().length > 10))
+const list = computed<Opening[]>(() =>
+  (data.value?.openings ?? []).filter(
+    (j) => j.department === dept.value && (!areas.value.length || j.area === area.value),
+  ),
+)
+
+// ── application ──
+const selected = ref<Opening | null>(null)
+watch([dept, area], () => { selected.value = null })
+const fields = computed<JobField[]>(() => selected.value?.fields ?? data.value?.defaultFields ?? [])
+const values = reactive<Record<string, string>>({})
+function open(j: Opening) {
+  selected.value = selected.value?.id === j.id ? null : j
+  Object.keys(values).forEach((k) => delete values[k])
+}
+
+const valid = computed(() =>
+  fields.value.every((f) => {
+    const v = (values[f.name] ?? '').trim()
+    if (f.required && !v) return false
+    if (f.type === 'email' && v && !v.includes('@')) return false
+    return true
+  }),
+)
 
 /** No form backend: compose the application in the applicant's mail client. */
 const mailto = computed(() => {
-  const f = copy.fields
-  const subject = copy.subject(dept.value, area.value, name.value)
-  const body = [
-    `${f.name}: ${name.value}`,
-    `${f.email}: ${email.value}`,
-    `${f.department}: ${dept.value}`,
-    area.value ? `${f.area}: ${area.value}` : '',
-    link.value ? `${f.link}: ${link.value}` : '',
+  const j = selected.value
+  if (!j) return ''
+  const nameField = fields.value.find((f) => f.type === 'text')?.name ?? 'name'
+  const subject = copy.subject(j.title, values[nameField] ?? '')
+  const lines = [
+    `${j.title} (${j.id})`,
+    [j.department, j.area].filter(Boolean).join(' / '),
     '',
-    note.value,
-  ].filter((l, i, a) => l !== '' || i === a.length - 2).join('\n')
-  return `mailto:${copy.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    ...fields.value.map((f) => `${f.label}: ${values[f.name] ?? ''}`),
+  ]
+  return `mailto:${copy.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
 })
 </script>
 
@@ -42,7 +76,7 @@ const mailto = computed(() => {
     </header>
 
     <section class="wrap wide careers">
-      <form class="form" @submit.prevent>
+      <div class="main">
         <div class="group">
           <span class="lbl">{{ copy.fields.department }}</span>
           <div class="seg" role="radiogroup" :aria-label="copy.fields.department">
@@ -63,18 +97,49 @@ const mailto = computed(() => {
           </div>
         </div>
 
-        <div class="field-row">
-          <label><span>{{ copy.fields.name }}</span><input v-model="name" autocomplete="name" required /></label>
-          <label><span>{{ copy.fields.email }}</span><input v-model="email" type="email" autocomplete="email" required /></label>
-        </div>
-        <label><span>{{ copy.fields.link }}</span><input v-model="link" type="url" :placeholder="copy.placeholders.link" /></label>
-        <label><span>{{ copy.fields.note }}</span><textarea v-model="note" rows="4" :placeholder="copy.placeholders.note" /></label>
+        <div class="group">
+          <span class="lbl">{{ copy.openingsHeading }}</span>
 
-        <a class="btn btn-primary" :class="{ disabled: !valid }" :href="valid ? mailto : undefined" :aria-disabled="!valid">
-          {{ copy.submit }} <span class="arr">→</span>
-        </a>
-        <p class="hint">{{ copy.hint(copy.email) }}</p>
-      </form>
+          <p v-if="state === 'loading'" class="empty">{{ copy.loading }}</p>
+          <p v-else-if="state === 'error'" class="empty">{{ copy.loadError }}</p>
+          <div v-else-if="!list.length" class="empty">
+            <p>{{ copy.noOpenings }}</p>
+            <p class="sub">{{ copy.noOpeningsHint(copy.email) }}</p>
+          </div>
+
+          <div v-else class="jobs">
+            <div v-for="j in list" :key="j.id" class="job" :class="{ on: selected?.id === j.id }">
+              <button type="button" class="job-head" :aria-expanded="selected?.id === j.id" @click="open(j)">
+                <span class="jt">{{ j.title }}</span>
+                <span class="jm mono">{{ [j.location, j.type].filter(Boolean).join(' · ') }}</span>
+                <span class="go">{{ selected?.id === j.id ? '−' : '+' }}</span>
+              </button>
+
+              <div v-if="selected?.id === j.id" class="job-body">
+                <p v-if="j.summary" class="summary">{{ j.summary }}</p>
+                <ul v-if="j.requirements?.length" class="reqs">
+                  <li v-for="r in j.requirements" :key="r">{{ r }}</li>
+                </ul>
+
+                <form class="form" @submit.prevent>
+                  <label v-for="f in fields" :key="f.name">
+                    <span>{{ f.label }}<i v-if="f.required">*</i></span>
+                    <textarea v-if="f.type === 'textarea'" v-model="values[f.name]" rows="4" :placeholder="f.placeholder" :required="f.required" />
+                    <select v-else-if="f.type === 'select'" v-model="values[f.name]" :required="f.required">
+                      <option v-for="o in f.options ?? []" :key="o">{{ o }}</option>
+                    </select>
+                    <input v-else v-model="values[f.name]" :type="f.type" :placeholder="f.placeholder" :autocomplete="f.autocomplete" :required="f.required" />
+                  </label>
+                  <a class="btn btn-primary" :class="{ disabled: !valid }" :href="valid ? mailto : undefined" :aria-disabled="!valid">
+                    {{ copy.submit }} <span class="arr">→</span>
+                  </a>
+                  <p class="hint">{{ copy.hint(copy.email) }}</p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <aside class="kv side">
         <div v-for="r in copy.side" :key="r.label" class="row"><span>{{ r.label }}</span><b>{{ r.text }}</b></div>
@@ -87,9 +152,10 @@ const mailto = computed(() => {
 
 <style scoped>
 .careers { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; padding-bottom: 140px; align-items: start; }
-.form { display: grid; gap: 20px; }
+.main { display: grid; gap: 24px; }
 .group { display: grid; gap: 10px; }
 .lbl, label span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+label span i { color: var(--accent); font-style: normal; margin-left: 3px; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg button {
   font-family: var(--font); font-size: 13.5px; color: var(--ink-2); background: var(--bg-2); cursor: pointer;
@@ -98,18 +164,38 @@ const mailto = computed(() => {
 .seg.small button { font-size: 12.5px; height: 32px; padding: 0 13px; }
 .seg button:hover { color: var(--ink); }
 .seg button.on { color: var(--ink); border-color: var(--accent); background: var(--accent-dim); }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.empty { margin: 0; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.empty p { margin: 0; }
+.empty .sub { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+
+.jobs { border-top: 1px solid var(--line); }
+.job { border-bottom: 1px solid var(--line); }
+.job-head {
+  width: 100%; display: grid; grid-template-columns: 1fr auto 20px; gap: 20px; align-items: center;
+  padding: 18px 0; background: none; border: 0; color: inherit; cursor: pointer; text-align: left; font: inherit;
+}
+.jt { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; transition: color .2s; }
+.job-head:hover .jt, .job.on .jt { color: var(--accent); }
+.go { color: var(--ink-3); font-family: var(--mono); text-align: right; }
+.job-body { padding: 0 0 28px; display: grid; gap: 16px; }
+.summary { margin: 0; color: var(--ink-2); }
+.reqs { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px; display: grid; gap: 6px; }
+
+.form { display: grid; gap: 18px; margin-top: 8px; }
 label { display: grid; gap: 8px; }
-input, textarea {
+input, textarea, select {
   font: inherit; font-size: 14.5px; color: var(--ink); background: var(--bg-2);
   border: 1px solid var(--line-2); border-radius: var(--radius-sm); padding: 11px 13px; width: 100%; transition: border-color .2s;
 }
-input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
 textarea { resize: vertical; min-height: 110px; }
+select option { background: var(--bg); }
 .btn { justify-self: start; margin-top: 4px; }
 .hint { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 @media (max-width: 900px) {
   .careers { grid-template-columns: 1fr; gap: 48px; }
-  .field-row { grid-template-columns: 1fr; }
+  .job-head { grid-template-columns: 1fr 20px; }
+  .jm { display: none; }
 }
 </style>

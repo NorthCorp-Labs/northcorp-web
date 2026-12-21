@@ -40,3 +40,34 @@ Hosted on Cloudflare Pages (free). Every push to `main` builds and publishes aut
 | Node version | 20 (from `.nvmrc`) |
 
 `public/_redirects` sends every path to `index.html` so client-side routes work.
+
+## Job openings
+
+The Careers page reads `public/jobs.json` at runtime. Edit it and push; no code changes needed.
+An empty `openings` list shows "Sorry, there are no openings at the moment." under every category.
+
+```json
+{
+  "defaultFields": [ ... ],
+  "openings": [
+    {
+      "id": "ENG-01",
+      "title": "Inference Engineer",
+      "department": "Engineering",
+      "area": "Inference Optimization",
+      "location": "Islamabad · Remote",
+      "type": "Full-time",
+      "summary": "One or two lines about the role.",
+      "requirements": ["CUDA or Triton kernels in production", "Profiling with Nsight"],
+      "fields": [
+        { "name": "name", "label": "Name", "type": "text", "required": true },
+        { "name": "email", "label": "Email", "type": "email", "required": true },
+        { "name": "gpu", "label": "GPUs you have optimised for", "type": "select", "options": ["NVIDIA", "AMD", "Apple"] }
+      ]
+    }
+  ]
+}
+```
+
+- `department` and `area` must match the names in `careersPage.departments` in `src/content/copy.ts`. Departments with no areas (Other) match on `department` alone.
+- `fields` is optional; without it the opening uses `defaultFields`. Field types: `text`, `email`, `url`, `tel`, `textarea`, `select`.
