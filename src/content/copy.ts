@@ -77,7 +77,7 @@ export const home = {
   operations: {
     eyebrow: 'Operations',
     title: 'Engineered in Islamabad.',
-    sub: (countries: number) => `Running in ${countries} countries.`,
+    sub: 'Serving customers worldwide.',
   },
 }
 
@@ -119,13 +119,39 @@ export const resultsPage = {
 // ───────── company ─────────
 export const companyPage = {
   crumb: 'Company',
-  lede: (countries: number) =>
-    `${company.name} is a software company in Islamabad. We build AI products and inference systems, and engineer them for clients in ${countries} countries.`,
+  lede: `${company.name} is a software company in Islamabad. We build AI products and inference systems, and engineer them for clients worldwide.`,
   facts: { founded: 'Founded', hq: 'Headquarters', shipped: 'Systems shipped', customers: 'Customers', email: 'Email' },
+  about: {
+    eyebrow: 'About',
+    title: `About ${company.name}`,
+    intro: [
+      `${company.name} is a software company that builds AI systems designed to do more work per GPU-hour.`,
+      'Our work sits where models meet hardware. We decide how inference is routed across GPUs, how memory and caches are used, and how the kernels underneath are written. Every layer is measured on real workloads before and after we touch it.',
+    ],
+    whatWeDo: {
+      heading: 'What we do',
+      items: [
+        { t: 'Products', b: 'We build and run our own AI software on the web, from the inference layer to the interface.' },
+        { t: 'Research', b: 'We study distributed LLM serving, cache-aware routing and GPU kernel design, and the findings go straight into what we ship.' },
+        { t: 'Client systems', b: 'We engineer production AI for customers worldwide, deployed to their cloud or ours.' },
+      ],
+    },
+    results: {
+      heading: 'Results',
+      items: [
+        { v: '−42%', b: 'time to first token through KV-cache-aware routing' },
+        { v: '6.3×', b: 'less GPU time by fusing six kernels into one' },
+        { v: '−33%', b: 'inference latency through model graph rewrites, with outputs unchanged' },
+        { v: '0.996', b: 'faithfulness on multi-hop reasoning benchmarks' },
+      ],
+    },
+    closing: `Founded in ${company.founded} and headquartered in Islamabad, ${company.name} serves customers worldwide.`,
+  },
   capabilities: { eyebrow: 'Capabilities', title: 'What we build.' },
   principles: {
     eyebrow: 'Principles',
     title: 'How we work.',
+    lead: 'We measure before we optimise, and we make no claim without a benchmark behind it. Models suggest and deterministic code decides, so every system can be traced and audited. Efficiency is the default: fewer kernels, fewer tokens, fewer round trips.',
     items: [
       { t: 'Measure first', b: 'Every claim has a benchmark behind it.' },
       { t: 'Code decides', b: 'Models suggest. Deterministic code validates and acts.' },

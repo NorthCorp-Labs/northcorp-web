@@ -15,7 +15,7 @@ useReveal()
     <header class="wrap wide page-head">
       <div class="crumbs"><RouterLink to="/">{{ crumbsRoot }}</RouterLink><span>/</span><span>{{ copy.crumb }}</span></div>
       <h1 class="display">{{ company.tagline.split('. ')[0] }}.<br /><span class="dim">{{ company.tagline.split('. ')[1] }}</span></h1>
-      <p class="lede">{{ copy.lede(regions.length - 1) }}</p>
+      <p class="lede">{{ copy.lede }}</p>
     </header>
 
     <section class="wrap wide">
@@ -29,6 +29,24 @@ useReveal()
     </section>
 
     <section class="wrap wide sec">
+      <div class="split">
+        <div><div class="eyebrow">{{ copy.about.eyebrow }}</div><h2 class="h2">{{ copy.about.title }}</h2></div>
+        <div class="about" data-reveal>
+          <p v-for="(t, i) in copy.about.intro" :key="i" :class="{ big: i === 0 }">{{ t }}</p>
+          <h3 class="mono">{{ copy.about.whatWeDo.heading }}</h3>
+          <div class="kv">
+            <div v-for="w in copy.about.whatWeDo.items" :key="w.t" class="row"><span>{{ w.t }}</span><b>{{ w.b }}</b></div>
+          </div>
+          <h3 class="mono">{{ copy.about.results.heading }}</h3>
+          <div class="res">
+            <div v-for="r in copy.about.results.items" :key="r.v"><b>{{ r.v }}</b><span>{{ r.b }}</span></div>
+          </div>
+          <p class="closing">{{ copy.about.closing }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap wide sec rule">
       <div class="sec-head"><div><div class="eyebrow">{{ copy.capabilities.eyebrow }}</div><h2 class="h2">{{ copy.capabilities.title }}</h2></div></div>
       <div class="caps">
         <div v-for="c in capabilities" :key="c.title" class="cap" data-reveal>
@@ -42,8 +60,11 @@ useReveal()
     <section class="wrap wide sec rule">
       <div class="split">
         <div><div class="eyebrow">{{ copy.principles.eyebrow }}</div><h2 class="h2">{{ copy.principles.title }}</h2></div>
+        <div>
+        <p class="lead">{{ copy.principles.lead }}</p>
         <div class="kv">
           <div v-for="p in copy.principles.items" :key="p.t" class="row" data-reveal><span>{{ p.t }}</span><b>{{ p.b }}</b></div>
+        </div>
         </div>
       </div>
     </section>
@@ -90,13 +111,24 @@ useReveal()
 .ic { width: 28px; height: 28px; color: var(--accent); margin-bottom: 14px; }
 .ic :deep(svg) { width: 100%; height: 100%; }
 .cap p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.about { display: grid; gap: 18px; }
+.about p { margin: 0; color: var(--ink-2); max-width: 680px; }
+.about p.big { color: var(--ink); font-size: 20px; line-height: 1.5; letter-spacing: -0.015em; }
+.about h3.mono { margin: 22px 0 0; font-weight: 400; text-transform: uppercase; letter-spacing: .1em; }
+.about .kv .row b { max-width: 70%; text-align: left; flex: 0 1 70%; }
+.res { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.res > div { display: grid; gap: 6px; padding: 18px 18px 18px 0; border-bottom: 1px solid var(--line); }
+.res b { font-size: 28px; font-weight: 500; letter-spacing: -0.04em; }
+.res span { font-size: 13px; color: var(--ink-2); }
+.about p.closing { margin-top: 10px; font-size: 13.5px; color: var(--ink-3); }
+.lead { margin: 0 0 24px; color: var(--ink-2); max-width: 680px; }
 .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
 .model { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .step { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
 .step .mono { color: var(--accent); }
 .step p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
 @media (max-width: 900px) {
-  .caps, .split, .model { grid-template-columns: 1fr; }
+  .caps, .split, .model, .res { grid-template-columns: 1fr; }
   .split { gap: 28px; }
   .cap { padding: 24px; }
 }

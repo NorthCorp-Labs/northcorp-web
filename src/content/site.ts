@@ -39,7 +39,7 @@ export const regions: Region[] = [
 export const customerLine = () =>
   company.realCustomers
     ? `${company.realCustomers}+ real customers globally`
-    : `Real customers across ${regions.length} countries`
+    : 'Real customers worldwide'
 
 /** Headline figures. Every number is traceable to a case study or the delivery record. */
 export const headlineStats = [

@@ -105,7 +105,7 @@ const results = achievements.slice(0, home.results.count)
       <div class="wrap wide ops">
         <div>
           <div class="eyebrow">{{ home.operations.eyebrow }}</div>
-          <h2 class="h2">{{ home.operations.title }}<br /><span class="dim">{{ home.operations.sub(regions.length) }}</span></h2>
+          <h2 class="h2">{{ home.operations.title }}<br /><span class="dim">{{ home.operations.sub }}</span></h2>
         </div>
         <div class="kv" data-reveal>
           <div v-for="r in regions" :key="r.name" class="row">
