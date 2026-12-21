@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import SiteFooter from '../components/SiteFooter.vue'
 import { crumbsRoot, careersPage as copy } from '../content/copy'
 import type { JobField, JobsFile, Opening } from '../types/jobs'
+import { useFormSubmit } from '../composables/useFormSubmit'
 
 // ── filter ──
 const dept = ref(copy.departments[0].name)
@@ -13,16 +14,16 @@ watch(dept, () => { area.value = areas.value[0] ?? '' })
 
 // ── openings from public/jobs.json ──
 const data = ref<JobsFile | null>(null)
-const state = ref<'loading' | 'ready' | 'error'>('loading')
+const loadState = ref<'loading' | 'ready' | 'error'>('loading')
 onMounted(async () => {
   try {
     const res = await fetch(copy.source, { cache: 'no-cache' })
     if (!res.ok) throw new Error(String(res.status))
     const json = (await res.json()) as Partial<JobsFile>
     data.value = { defaultFields: json.defaultFields ?? [], openings: json.openings ?? [] }
-    state.value = 'ready'
+    loadState.value = 'ready'
   } catch {
-    state.value = 'error'
+    loadState.value = 'error'
   }
 })
 
@@ -42,7 +43,17 @@ function open(j: Opening) {
   Object.keys(values).forEach((k) => delete values[k])
 }
 
+const cv = ref<File | null>(null)
+const cvError = ref(false)
+function pickCv(e: Event) {
+  const f = (e.target as HTMLInputElement).files?.[0] ?? null
+  cvError.value = !!f && f.size > copy.maxCvMb * 1024 * 1024
+  cv.value = cvError.value ? null : f
+}
+const bot = ref('')
+
 const valid = computed(() =>
+  !cvError.value &&
   fields.value.every((f) => {
     const v = (values[f.name] ?? '').trim()
     if (f.required && !v) return false
@@ -51,20 +62,24 @@ const valid = computed(() =>
   }),
 )
 
-/** No form backend: compose the application in the applicant's mail client. */
-const mailto = computed(() => {
+const { state, submit, reset } = useFormSubmit('careers')
+watch(selected, () => { reset(); cv.value = null; cvError.value = false })
+
+function send() {
   const j = selected.value
-  if (!j) return ''
+  if (!j || !valid.value || state.value === 'sending') return
+  const emailField = fields.value.find((f) => f.type === 'email')?.name ?? 'email'
   const nameField = fields.value.find((f) => f.type === 'text')?.name ?? 'name'
-  const subject = copy.subject(j.title, values[nameField] ?? '')
-  const lines = [
-    `${j.title} (${j.id})`,
-    [j.department, j.area].filter(Boolean).join(' / '),
-    '',
-    ...fields.value.map((f) => `${f.label}: ${values[f.name] ?? ''}`),
-  ]
-  return `mailto:${copy.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
-})
+  void submit({
+    name: values[nameField] ?? '',
+    email: values[emailField] ?? '',
+    opening: `${j.title} (${j.id})`,
+    department: [j.department, j.area].filter(Boolean).join(' / '),
+    answers: fields.value.map((f) => `${f.label}: ${values[f.name] ?? ''}`).join('\n'),
+    cv: cv.value,
+    'bot-field': bot.value,
+  })
+}
 </script>
 
 <template>
@@ -100,8 +115,8 @@ const mailto = computed(() => {
         <div class="group">
           <span class="lbl">{{ copy.openingsHeading }}</span>
 
-          <p v-if="state === 'loading'" class="empty">{{ copy.loading }}</p>
-          <p v-else-if="state === 'error'" class="empty">{{ copy.loadError }}</p>
+          <p v-if="loadState === 'loading'" class="empty">{{ copy.loading }}</p>
+          <p v-else-if="loadState === 'error'" class="empty">{{ copy.loadError }}</p>
           <div v-else-if="!list.length" class="empty">
             <p>{{ copy.noOpenings }}</p>
             <p class="sub">{{ copy.noOpeningsHint(copy.email) }}</p>
@@ -121,7 +136,12 @@ const mailto = computed(() => {
                   <li v-for="r in j.requirements" :key="r">{{ r }}</li>
                 </ul>
 
-                <form class="form" @submit.prevent>
+                <div v-if="state === 'sent'" class="done">
+                  <b>{{ copy.sent.title }}</b>
+                  <p>{{ copy.sent.body }}</p>
+                </div>
+                <form v-else class="form" @submit.prevent="send">
+                  <input v-model="bot" name="bot-field" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
                   <label v-for="f in fields" :key="f.name">
                     <span>{{ f.label }}<i v-if="f.required">*</i></span>
                     <textarea v-if="f.type === 'textarea'" v-model="values[f.name]" rows="4" :placeholder="f.placeholder" :required="f.required" />
@@ -130,10 +150,15 @@ const mailto = computed(() => {
                     </select>
                     <input v-else v-model="values[f.name]" :type="f.type" :placeholder="f.placeholder" :autocomplete="f.autocomplete" :required="f.required" />
                   </label>
-                  <a class="btn btn-primary" :class="{ disabled: !valid }" :href="valid ? mailto : undefined" :aria-disabled="!valid">
-                    {{ copy.submit }} <span class="arr">→</span>
-                  </a>
-                  <p class="hint">{{ copy.hint(copy.email) }}</p>
+                  <label>
+                    <span>{{ copy.cv.label }}</span>
+                    <input type="file" accept=".pdf,application/pdf" class="file" @change="pickCv" />
+                    <small :class="{ bad: cvError }">{{ copy.cv.hint }}</small>
+                  </label>
+                  <button type="submit" class="btn btn-primary" :class="{ disabled: !valid || state === 'sending' }" :disabled="!valid || state === 'sending'">
+                    {{ state === 'sending' ? copy.sending : copy.submit }} <span class="arr">→</span>
+                  </button>
+                  <p v-if="state === 'error'" class="err">{{ copy.error(copy.email) }}</p>
                 </form>
               </div>
             </div>
@@ -192,7 +217,14 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 textarea { resize: vertical; min-height: 110px; }
 select option { background: var(--bg); }
 .btn { justify-self: start; margin-top: 4px; }
-.hint { margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.err { margin: 0; font-size: 13px; color: var(--risk-high); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.file { padding: 9px 12px; font-size: 13px; color: var(--ink-2); }
+.file::file-selector-button { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--bg-3); border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 12px; margin-right: 12px; cursor: pointer; }
+label small { font-size: 12px; color: var(--ink-3); }
+label small.bad { color: var(--risk-high); }
+.done { display: grid; gap: 6px; padding: 20px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-dim); }
+.done p { margin: 0; color: var(--ink-2); font-size: 14px; }
 @media (max-width: 900px) {
   .careers { grid-template-columns: 1fr; gap: 48px; }
   .job-head { grid-template-columns: 1fr 20px; }

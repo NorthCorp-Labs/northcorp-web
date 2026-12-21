@@ -4,6 +4,7 @@ import { RouterLink, useRoute } from 'vue-router'
 import SiteFooter from '../components/SiteFooter.vue'
 import { company } from '../content/site'
 import { crumbsRoot, contactPage as copy } from '../content/copy'
+import { useFormSubmit } from '../composables/useFormSubmit'
 
 const route = useRoute()
 const topics = copy.topics
@@ -16,14 +17,17 @@ const topic = ref(topics.includes(initial) ? initial : initial ? copy.fallbackTo
 const message = ref(initial && !topics.includes(initial) ? copy.regarding(initial) : '')
 
 const valid = computed(() => name.value.trim() && email.value.includes('@') && message.value.trim().length > 10)
+const bot = ref('')
+const { state, submit, reset } = useFormSubmit('contact')
 
-/** No form backend: compose a ready-to-send email in the visitor's mail client. */
-const mailto = computed(() => {
-  const subject = copy.subject(topic.value, org.value || name.value)
-  const f = copy.fields
-  const body = `${f.name}: ${name.value}\n${f.org}: ${org.value}\n${f.email}: ${email.value}\n${f.topic}: ${topic.value}\n\n${message.value}`
-  return `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-})
+function send() {
+  if (!valid.value || state.value === 'sending') return
+  void submit({ name: name.value, company: org.value, email: email.value, topic: topic.value, message: message.value, 'bot-field': bot.value })
+}
+function again() {
+  name.value = org.value = email.value = message.value = ''
+  reset()
+}
 const sideValue = (k?: 'email' | 'hq') => (k === 'email' ? company.email : k === 'hq' ? company.hq : '')
 </script>
 
@@ -36,7 +40,13 @@ const sideValue = (k?: 'email' | 'hq') => (k === 'email' ? company.email : k ===
     </header>
 
     <section class="wrap wide contact">
-      <form class="form" @submit.prevent>
+      <div v-if="state === 'sent'" class="done">
+        <h2 class="h2">{{ copy.sent.title }}</h2>
+        <p class="lede">{{ copy.sent.body }}</p>
+        <button type="button" class="btn btn-ghost" @click="again">{{ copy.sent.again }}</button>
+      </div>
+      <form v-else class="form" @submit.prevent="send">
+        <input v-model="bot" name="bot-field" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="field-row">
           <label><span>{{ copy.fields.name }}</span><input v-model="name" autocomplete="name" required /></label>
           <label><span>{{ copy.fields.org }}</span><input v-model="org" autocomplete="organization" /></label>
@@ -50,10 +60,10 @@ const sideValue = (k?: 'email' | 'hq') => (k === 'email' ? company.email : k ===
           <span>{{ copy.fields.details }}</span>
           <textarea v-model="message" rows="6" :placeholder="copy.placeholder" required />
         </label>
-        <a class="btn btn-primary" :class="{ disabled: !valid }" :href="valid ? mailto : undefined" :aria-disabled="!valid">
-          {{ copy.submit }} <span class="arr">→</span>
-        </a>
-        <p class="hint">{{ copy.hint(company.email) }}</p>
+        <button type="submit" class="btn btn-primary" :class="{ disabled: !valid || state === 'sending' }" :disabled="!valid || state === 'sending'">
+          {{ state === 'sending' ? copy.sending : copy.submit }} <span class="arr">→</span>
+        </button>
+        <p v-if="state === 'error'" class="err">{{ copy.error(company.email) }}</p>
       </form>
 
       <aside class="kv side">
@@ -83,7 +93,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 textarea { resize: vertical; min-height: 140px; }
 select option { background: var(--bg); }
 .btn { justify-self: start; margin-top: 4px; }
-.hint { margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.err { margin: 0; font-size: 13px; color: var(--risk-high); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.done { display: grid; gap: 16px; justify-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
 .side a { color: var(--accent); text-decoration: none; }
 @media (max-width: 900px) {
   .contact { grid-template-columns: 1fr; gap: 48px; }

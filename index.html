@@ -26,6 +26,15 @@
     </script>
   </head>
   <body>
+    <!-- Form definitions for Netlify Forms. Field names must match what the app submits. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="name" /><input name="company" /><input name="email" /><input name="topic" />
+      <textarea name="message"></textarea><input name="bot-field" />
+    </form>
+    <form name="careers" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input name="name" /><input name="email" /><input name="opening" /><input name="department" />
+      <textarea name="answers"></textarea><input type="file" name="cv" /><input name="bot-field" />
+    </form>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
