@@ -20,6 +20,10 @@ export const company = {
   realCustomers: null as number | null,
   /** Optional hero footage. Drop a file in public/media and set the path, e.g. '/media/hero.mp4'. */
   heroVideo: null as string | null,
+  /** Google Analytics 4 measurement ID for the NorthCorp Labs property. Set to null to disable. */
+  analyticsId: 'G-6MZDHLPJKJ' as string | null,
+  /** Analytics only loads on these hosts, so local development stays out of the reports. */
+  analyticsHosts: ['ncorplabs.com', 'www.ncorplabs.com'],
 }
 
 export interface Region {

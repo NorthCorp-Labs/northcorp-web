@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import { company } from './content/site'
 import { titles } from './content/copy'
+import { findProduct } from './content/products'
 
 const SITE = company.name
 const t = (x: string) => `${x} · ${SITE}`
@@ -31,6 +32,10 @@ export const router = createRouter({
   },
 })
 
-router.afterEach((to) => {
+// Set the title before the URL changes, so analytics page views carry the new page's name.
+router.beforeResolve((to) => {
+  const product = to.path.startsWith('/products/') && !to.meta.title ? findProduct(String(to.params.slug)) : undefined
   if (to.meta.title) document.title = to.meta.title as string
+  else if (product) document.title = `${product.name} · ${SITE}`
+  else if (to.path.startsWith('/products/')) document.title = t(titles.notFound)
 })
